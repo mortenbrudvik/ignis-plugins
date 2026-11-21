@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\PluginPackaging\PluginPackages.props" />
+
+  <PropertyGroup>
+    <IgnisPackageReadme>README.Protocol.md</IgnisPackageReadme>
+    <!-- net8.0 so both the Ignis host and plugins built against the SDK (Native-AOT included) can use it.
+         Serialization is System.Text.Json source generation only, no reflection. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>Wire protocol (JSON-RPC 2.0 over stdio) shared by the Ignis plugin host and plugin SDKs</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ignis.Plugins.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Pipelines" />
+  </ItemGroup>
+
+  <!-- The public API baseline. PublicAPI.Shipped.txt lists the public API of the released packages, and
+       PublicAPI.Unshipped.txt what is public and not yet released (before 1.0.0, all of it). A change to the public
+       API fails the build until it is written into Unshipped. CS1591: everything public has its doc comment. -->
+  <PropertyGroup>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017;RS0026;RS0027;RS0036;RS0037;CS1591</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

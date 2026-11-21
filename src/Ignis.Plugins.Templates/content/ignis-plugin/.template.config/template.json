@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Morten Brudvik",
+  "classifications": [ "Ignis", "Plugin" ],
+  "identity": "Ignis.Plugins.Templates.Plugin",
+  "name": "Ignis plugin",
+  "description": "A plugin for the Ignis launcher: answers the searches that start with its keyword, published as an installable ZIP.",
+  "shortName": "ignis-plugin",
+  "sourceName": "IgnisPlugin",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "primaryOutputs": [
+    { "path": "IgnisPlugin.csproj" }
+  ],
+  "forms": {
+    "handlerClass": {
+      "identifier": "chain",
+      "steps": [ "safe_name", "appendQueryHandler" ]
+    },
+    "appendQueryHandler": {
+      "identifier": "replace",
+      "pattern": "$",
+      "replacement": "QueryHandler"
+    }
+  },
+  "symbols": {
+    "id": {
+      "type": "parameter",
+      "datatype": "string",
+      "description": "The plugin id: a-z, A-Z or 0-9 first, then also '.', '_' and '-'. By default the project name in lower case, every other character replaced by '-' and the leading ones that are not a-z or 0-9 removed ('plugin' if nothing is left)."
+    },
+    "keyword": {
+      "type": "parameter",
+      "datatype": "string",
+      "description": "The text before a space that sends a search to the plugin. By default the project name in lower case, letters and digits only ('plugin' if nothing is left)."
+    },
+
+    "projectName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "identity",
+      "replaces": "PLUGIN_NAME"
+    },
+    "handlerClassName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "handlerClass",
+      "replaces": "IgnisPluginQueryHandler",
+      "fileRename": "IgnisPluginQueryHandler"
+    },
+
+    "nameLowerCase": {
+      "type": "generated",
+      "generator": "casing",
+      "parameters": { "source": "name", "toLower": true }
+    },
+    "idFromName": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "nameLowerCase",
+        "steps": [
+          { "regex": "[^a-z0-9._-]", "replacement": "-" },
+          { "regex": "^[^a-z0-9]+", "replacement": "" },
+          { "regex": "^$", "replacement": "plugin" }
+        ]
+      }
+    },
+    "keywordFromName": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "nameLowerCase",
+        "steps": [
+          { "regex": "[^\\p{L}\\p{Nd}]", "replacement": "" },
+          { "regex": "^$", "replacement": "plugin" }
+        ]
+      }
+    },
+    "pluginId": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": { "sourceVariableName": "id", "fallbackVariableName": "idFromName" },
+      "replaces": "PLUGIN_ID"
+    },
+    "pluginKeyword": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": { "sourceVariableName": "keyword", "fallbackVariableName": "keywordFromName" },
+      "replaces": "PLUGIN_KEYWORD"
+    }
+  }
+}

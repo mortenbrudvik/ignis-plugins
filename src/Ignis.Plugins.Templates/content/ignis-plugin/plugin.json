@@ -1,0 +1,13 @@
+{
+  "id": "PLUGIN_ID",
+  "name": "PLUGIN_NAME",
+  "description": "Answers searches that start with 'PLUGIN_KEYWORD'.",
+  "version": "1.0.0",
+  "author": "",
+  "protocolVersion": 1,
+  "minIgnisVersion": "IGNIS_MIN_VERSION",
+  "run": { "command": "PLUGIN_NAME.exe" },
+  "keyword": "PLUGIN_KEYWORD",
+  "permissions": [],
+  "logLevel": "Info"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json.schemastore.org/dotnetcli.host",
+  "symbolInfo": {
+    "id": {
+      "longName": "id",
+      "shortName": ""
+    },
+    "keyword": {
+      "longName": "keyword",
+      "shortName": ""
+    }
+  }
+}

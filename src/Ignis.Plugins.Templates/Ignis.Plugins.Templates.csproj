@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The `dotnet new ignis-plugin` template package. It has no code of its own: the package is the content\ folder.
+
+    The template in content\ holds two tokens that are written in when the package is packed, so the packed template
+    always matches the SDK packed with it: IGNIS_SDK_VERSION (the Ignis.Plugins.Sdk version the plugin references,
+    $(Version)) and IGNIS_MIN_VERSION (plugin.json's minIgnisVersion, $(IgnisPluginMinIgnisVersion)). Before pack,
+    IgnisTemplatesPrepareContent copies content\ to obj\ with the tokens replaced, and that copy is what is packed.
+    The copy reads and writes every file as UTF-8 text, so content\ holds text files only.
+    The other tokens in content\ (PLUGIN_NAME, PLUGIN_ID, PLUGIN_KEYWORD) are the template's own, filled in by
+    `dotnet new` (see content\ignis-plugin\.template.config\template.json).
+  -->
+
+  <Import Project="..\PluginPackaging\PluginPackages.props" />
+
+  <PropertyGroup>
+    <IgnisPackageReadme>README.Templates.md</IgnisPackageReadme>
+    <Description>The dotnet new template for Ignis plugins: dotnet new ignis-plugin</Description>
+    <PackageType>Template</PackageType>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <!-- Nothing in content\ is compiled here, and its .gitignore must be packed (NuGet leaves out dot files by default). -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <BeforePack>$(BeforePack);IgnisTemplatesPrepareContent</BeforePack>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <IgnisTemplateContent Include="content\**\*" Exclude="content\**\bin\**;content\**\obj\**" Folder="%(RecursiveDir)" />
+  </ItemGroup>
+
+  <UsingTask TaskName="IgnisTemplatesReplaceTokens" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Destinations ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <SdkVersion ParameterType="System.String" Required="true" />
+      <MinIgnisVersion ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+for (var i = 0; i < Sources.Length; i++)
+{
+    var text = File.ReadAllText(Sources[i].ItemSpec)
+        .Replace("IGNIS_SDK_VERSION", SdkVersion)
+        .Replace("IGNIS_MIN_VERSION", MinIgnisVersion);
+    var destination = Destinations[i].ItemSpec;
+    Directory.CreateDirectory(Path.GetDirectoryName(destination));
+    File.WriteAllText(destination, text, new UTF8Encoding(false));
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="IgnisTemplatesPrepareContent">
+    <PropertyGroup>
+      <_IgnisTemplateCopyDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'content'))</_IgnisTemplateCopyDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_IgnisTemplateCopy Include="@(IgnisTemplateContent->'$(_IgnisTemplateCopyDir)%(Folder)%(Filename)%(Extension)')" />
+    </ItemGroup>
+
+    <IgnisTemplatesReplaceTokens Sources="@(IgnisTemplateContent)" Destinations="@(_IgnisTemplateCopy)"
+                                 SdkVersion="$(Version)" MinIgnisVersion="$(IgnisPluginMinIgnisVersion)" />
+
+    <ItemGroup>
+      <None Include="@(_IgnisTemplateCopy)" Pack="true" PackagePath="content\%(_IgnisTemplateCopy.Folder)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

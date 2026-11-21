@@ -1,0 +1,9 @@
+# Text files are stored and checked out with LF line endings, whatever core.autocrlf says, so the files the
+# compiler hashes into the packages' PDBs are byte for byte what GitHub serves to SourceLink.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.dll binary
+*.nupkg binary
+*.snk binary

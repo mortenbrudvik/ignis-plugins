@@ -1,0 +1,580 @@
+#nullable enable
+Ignis.Plugins.Protocol.ActionDto
+Ignis.Plugins.Protocol.ActionDto.<Clone>$() -> Ignis.Plugins.Protocol.ActionDto!
+Ignis.Plugins.Protocol.ActionDto.ActionDto(string! Id, string! Title, bool Default, string? Shortcut, string? Outcome, Ignis.Plugins.Protocol.ConfirmDto? Confirm, string? Kind, string? Text, string? Target, string? Command, System.Collections.Generic.IReadOnlyList<string!>? Args, string? WorkingDirectory) -> void
+Ignis.Plugins.Protocol.ActionDto.Args.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Ignis.Plugins.Protocol.ActionDto.Args.init -> void
+Ignis.Plugins.Protocol.ActionDto.Command.get -> string?
+Ignis.Plugins.Protocol.ActionDto.Command.init -> void
+Ignis.Plugins.Protocol.ActionDto.Confirm.get -> Ignis.Plugins.Protocol.ConfirmDto?
+Ignis.Plugins.Protocol.ActionDto.Confirm.init -> void
+Ignis.Plugins.Protocol.ActionDto.Deconstruct(out string! Id, out string! Title, out bool Default, out string? Shortcut, out string? Outcome, out Ignis.Plugins.Protocol.ConfirmDto? Confirm, out string? Kind, out string? Text, out string? Target, out string? Command, out System.Collections.Generic.IReadOnlyList<string!>? Args, out string? WorkingDirectory) -> void
+Ignis.Plugins.Protocol.ActionDto.Default.get -> bool
+Ignis.Plugins.Protocol.ActionDto.Default.init -> void
+Ignis.Plugins.Protocol.ActionDto.Equals(Ignis.Plugins.Protocol.ActionDto? other) -> bool
+Ignis.Plugins.Protocol.ActionDto.Id.get -> string!
+Ignis.Plugins.Protocol.ActionDto.Id.init -> void
+Ignis.Plugins.Protocol.ActionDto.Kind.get -> string?
+Ignis.Plugins.Protocol.ActionDto.Kind.init -> void
+Ignis.Plugins.Protocol.ActionDto.Outcome.get -> string?
+Ignis.Plugins.Protocol.ActionDto.Outcome.init -> void
+Ignis.Plugins.Protocol.ActionDto.Shortcut.get -> string?
+Ignis.Plugins.Protocol.ActionDto.Shortcut.init -> void
+Ignis.Plugins.Protocol.ActionDto.Target.get -> string?
+Ignis.Plugins.Protocol.ActionDto.Target.init -> void
+Ignis.Plugins.Protocol.ActionDto.Text.get -> string?
+Ignis.Plugins.Protocol.ActionDto.Text.init -> void
+Ignis.Plugins.Protocol.ActionDto.Title.get -> string!
+Ignis.Plugins.Protocol.ActionDto.Title.init -> void
+Ignis.Plugins.Protocol.ActionDto.WorkingDirectory.get -> string?
+Ignis.Plugins.Protocol.ActionDto.WorkingDirectory.init -> void
+Ignis.Plugins.Protocol.CancelParams
+Ignis.Plugins.Protocol.CancelParams.<Clone>$() -> Ignis.Plugins.Protocol.CancelParams!
+Ignis.Plugins.Protocol.CancelParams.CancelParams(long Id) -> void
+Ignis.Plugins.Protocol.CancelParams.Deconstruct(out long Id) -> void
+Ignis.Plugins.Protocol.CancelParams.Equals(Ignis.Plugins.Protocol.CancelParams? other) -> bool
+Ignis.Plugins.Protocol.CancelParams.Id.get -> long
+Ignis.Plugins.Protocol.CancelParams.Id.init -> void
+Ignis.Plugins.Protocol.ClipboardTextResult
+Ignis.Plugins.Protocol.ClipboardTextResult.<Clone>$() -> Ignis.Plugins.Protocol.ClipboardTextResult!
+Ignis.Plugins.Protocol.ClipboardTextResult.ClipboardTextResult(string? Text) -> void
+Ignis.Plugins.Protocol.ClipboardTextResult.Deconstruct(out string? Text) -> void
+Ignis.Plugins.Protocol.ClipboardTextResult.Equals(Ignis.Plugins.Protocol.ClipboardTextResult? other) -> bool
+Ignis.Plugins.Protocol.ClipboardTextResult.Text.get -> string?
+Ignis.Plugins.Protocol.ClipboardTextResult.Text.init -> void
+Ignis.Plugins.Protocol.ConfirmDto
+Ignis.Plugins.Protocol.ConfirmDto.<Clone>$() -> Ignis.Plugins.Protocol.ConfirmDto!
+Ignis.Plugins.Protocol.ConfirmDto.Button.get -> string?
+Ignis.Plugins.Protocol.ConfirmDto.Button.init -> void
+Ignis.Plugins.Protocol.ConfirmDto.ConfirmDto(string! Title, string! Message, string? Button) -> void
+Ignis.Plugins.Protocol.ConfirmDto.Deconstruct(out string! Title, out string! Message, out string? Button) -> void
+Ignis.Plugins.Protocol.ConfirmDto.Equals(Ignis.Plugins.Protocol.ConfirmDto? other) -> bool
+Ignis.Plugins.Protocol.ConfirmDto.Message.get -> string!
+Ignis.Plugins.Protocol.ConfirmDto.Message.init -> void
+Ignis.Plugins.Protocol.ConfirmDto.Title.get -> string!
+Ignis.Plugins.Protocol.ConfirmDto.Title.init -> void
+Ignis.Plugins.Protocol.EmptyParams
+Ignis.Plugins.Protocol.EmptyParams.<Clone>$() -> Ignis.Plugins.Protocol.EmptyParams!
+Ignis.Plugins.Protocol.EmptyParams.EmptyParams() -> void
+Ignis.Plugins.Protocol.EmptyParams.Equals(Ignis.Plugins.Protocol.EmptyParams? other) -> bool
+Ignis.Plugins.Protocol.EmptyResult
+Ignis.Plugins.Protocol.EmptyResult.<Clone>$() -> Ignis.Plugins.Protocol.EmptyResult!
+Ignis.Plugins.Protocol.EmptyResult.EmptyResult() -> void
+Ignis.Plugins.Protocol.EmptyResult.Equals(Ignis.Plugins.Protocol.EmptyResult? other) -> bool
+Ignis.Plugins.Protocol.IconDto
+Ignis.Plugins.Protocol.IconDto.<Clone>$() -> Ignis.Plugins.Protocol.IconDto!
+Ignis.Plugins.Protocol.IconDto.Color.get -> string?
+Ignis.Plugins.Protocol.IconDto.Color.init -> void
+Ignis.Plugins.Protocol.IconDto.DataUrl.get -> string?
+Ignis.Plugins.Protocol.IconDto.DataUrl.init -> void
+Ignis.Plugins.Protocol.IconDto.Deconstruct(out string? Path, out string? Glyph, out string? Color, out string? DataUrl) -> void
+Ignis.Plugins.Protocol.IconDto.Equals(Ignis.Plugins.Protocol.IconDto? other) -> bool
+Ignis.Plugins.Protocol.IconDto.Glyph.get -> string?
+Ignis.Plugins.Protocol.IconDto.Glyph.init -> void
+Ignis.Plugins.Protocol.IconDto.IconDto(string? Path, string? Glyph, string? Color, string? DataUrl) -> void
+Ignis.Plugins.Protocol.IconDto.Path.get -> string?
+Ignis.Plugins.Protocol.IconDto.Path.init -> void
+Ignis.Plugins.Protocol.InitializeParams
+Ignis.Plugins.Protocol.InitializeParams.<Clone>$() -> Ignis.Plugins.Protocol.InitializeParams!
+Ignis.Plugins.Protocol.InitializeParams.Culture.get -> string!
+Ignis.Plugins.Protocol.InitializeParams.Culture.init -> void
+Ignis.Plugins.Protocol.InitializeParams.DataDirectory.get -> string!
+Ignis.Plugins.Protocol.InitializeParams.DataDirectory.init -> void
+Ignis.Plugins.Protocol.InitializeParams.Deconstruct(out System.Collections.Generic.IReadOnlyList<int>! ProtocolVersions, out string! IgnisVersion, out string! PluginId, out string! DataDirectory, out string! Theme, out string! Culture) -> void
+Ignis.Plugins.Protocol.InitializeParams.Equals(Ignis.Plugins.Protocol.InitializeParams? other) -> bool
+Ignis.Plugins.Protocol.InitializeParams.IgnisVersion.get -> string!
+Ignis.Plugins.Protocol.InitializeParams.IgnisVersion.init -> void
+Ignis.Plugins.Protocol.InitializeParams.InitializeParams(System.Collections.Generic.IReadOnlyList<int>! ProtocolVersions, string! IgnisVersion, string! PluginId, string! DataDirectory, string! Theme, string! Culture) -> void
+Ignis.Plugins.Protocol.InitializeParams.PluginId.get -> string!
+Ignis.Plugins.Protocol.InitializeParams.PluginId.init -> void
+Ignis.Plugins.Protocol.InitializeParams.ProtocolVersions.get -> System.Collections.Generic.IReadOnlyList<int>!
+Ignis.Plugins.Protocol.InitializeParams.ProtocolVersions.init -> void
+Ignis.Plugins.Protocol.InitializeParams.Theme.get -> string!
+Ignis.Plugins.Protocol.InitializeParams.Theme.init -> void
+Ignis.Plugins.Protocol.InitializeResult
+Ignis.Plugins.Protocol.InitializeResult.<Clone>$() -> Ignis.Plugins.Protocol.InitializeResult!
+Ignis.Plugins.Protocol.InitializeResult.Capabilities.get -> Ignis.Plugins.Protocol.PluginCapabilities!
+Ignis.Plugins.Protocol.InitializeResult.Capabilities.init -> void
+Ignis.Plugins.Protocol.InitializeResult.Deconstruct(out int ProtocolVersion, out Ignis.Plugins.Protocol.PluginCapabilities! Capabilities) -> void
+Ignis.Plugins.Protocol.InitializeResult.Equals(Ignis.Plugins.Protocol.InitializeResult? other) -> bool
+Ignis.Plugins.Protocol.InitializeResult.InitializeResult(int ProtocolVersion, Ignis.Plugins.Protocol.PluginCapabilities! Capabilities) -> void
+Ignis.Plugins.Protocol.InitializeResult.ProtocolVersion.get -> int
+Ignis.Plugins.Protocol.InitializeResult.ProtocolVersion.init -> void
+Ignis.Plugins.Protocol.InvokeActionParams
+Ignis.Plugins.Protocol.InvokeActionParams.<Clone>$() -> Ignis.Plugins.Protocol.InvokeActionParams!
+Ignis.Plugins.Protocol.InvokeActionParams.ActionId.get -> string!
+Ignis.Plugins.Protocol.InvokeActionParams.ActionId.init -> void
+Ignis.Plugins.Protocol.InvokeActionParams.Deconstruct(out string? ResultId, out string! ActionId, out string? QueryId) -> void
+Ignis.Plugins.Protocol.InvokeActionParams.Equals(Ignis.Plugins.Protocol.InvokeActionParams? other) -> bool
+Ignis.Plugins.Protocol.InvokeActionParams.InvokeActionParams(string? ResultId, string! ActionId, string? QueryId) -> void
+Ignis.Plugins.Protocol.InvokeActionParams.QueryId.get -> string?
+Ignis.Plugins.Protocol.InvokeActionParams.QueryId.init -> void
+Ignis.Plugins.Protocol.InvokeActionParams.ResultId.get -> string?
+Ignis.Plugins.Protocol.InvokeActionParams.ResultId.init -> void
+Ignis.Plugins.Protocol.InvokeActionResult
+Ignis.Plugins.Protocol.InvokeActionResult.<Clone>$() -> Ignis.Plugins.Protocol.InvokeActionResult!
+Ignis.Plugins.Protocol.InvokeActionResult.Deconstruct(out string! Outcome, out string? SetQuery) -> void
+Ignis.Plugins.Protocol.InvokeActionResult.Equals(Ignis.Plugins.Protocol.InvokeActionResult? other) -> bool
+Ignis.Plugins.Protocol.InvokeActionResult.InvokeActionResult(string! Outcome, string? SetQuery) -> void
+Ignis.Plugins.Protocol.InvokeActionResult.Outcome.get -> string!
+Ignis.Plugins.Protocol.InvokeActionResult.Outcome.init -> void
+Ignis.Plugins.Protocol.InvokeActionResult.SetQuery.get -> string?
+Ignis.Plugins.Protocol.InvokeActionResult.SetQuery.init -> void
+Ignis.Plugins.Protocol.ItemDto
+Ignis.Plugins.Protocol.ItemDto.<Clone>$() -> Ignis.Plugins.Protocol.ItemDto!
+Ignis.Plugins.Protocol.ItemDto.Actions.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ActionDto!>?
+Ignis.Plugins.Protocol.ItemDto.Actions.init -> void
+Ignis.Plugins.Protocol.ItemDto.Deconstruct(out string! Id, out string! Title, out string? Subtitle, out Ignis.Plugins.Protocol.IconDto? Icon, out int? Score, out System.Collections.Generic.IReadOnlyList<string!>? Keywords, out System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ActionDto!>? Actions) -> void
+Ignis.Plugins.Protocol.ItemDto.Equals(Ignis.Plugins.Protocol.ItemDto? other) -> bool
+Ignis.Plugins.Protocol.ItemDto.Icon.get -> Ignis.Plugins.Protocol.IconDto?
+Ignis.Plugins.Protocol.ItemDto.Icon.init -> void
+Ignis.Plugins.Protocol.ItemDto.Id.get -> string!
+Ignis.Plugins.Protocol.ItemDto.Id.init -> void
+Ignis.Plugins.Protocol.ItemDto.ItemDto(string! Id, string! Title, string? Subtitle, Ignis.Plugins.Protocol.IconDto? Icon, int? Score, System.Collections.Generic.IReadOnlyList<string!>? Keywords, System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ActionDto!>? Actions) -> void
+Ignis.Plugins.Protocol.ItemDto.Keywords.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Ignis.Plugins.Protocol.ItemDto.Keywords.init -> void
+Ignis.Plugins.Protocol.ItemDto.Score.get -> int?
+Ignis.Plugins.Protocol.ItemDto.Score.init -> void
+Ignis.Plugins.Protocol.ItemDto.Subtitle.get -> string?
+Ignis.Plugins.Protocol.ItemDto.Subtitle.init -> void
+Ignis.Plugins.Protocol.ItemDto.Title.get -> string!
+Ignis.Plugins.Protocol.ItemDto.Title.init -> void
+Ignis.Plugins.Protocol.ItemsChangedParams
+Ignis.Plugins.Protocol.ItemsChangedParams.<Clone>$() -> Ignis.Plugins.Protocol.ItemsChangedParams!
+Ignis.Plugins.Protocol.ItemsChangedParams.Complete.get -> bool?
+Ignis.Plugins.Protocol.ItemsChangedParams.Complete.init -> void
+Ignis.Plugins.Protocol.ItemsChangedParams.Deconstruct(out System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ItemDto!>? Upsert, out System.Collections.Generic.IReadOnlyList<string!>? Remove, out bool? Complete, out string? SyncToken) -> void
+Ignis.Plugins.Protocol.ItemsChangedParams.Equals(Ignis.Plugins.Protocol.ItemsChangedParams? other) -> bool
+Ignis.Plugins.Protocol.ItemsChangedParams.ItemsChangedParams(System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ItemDto!>? Upsert, System.Collections.Generic.IReadOnlyList<string!>? Remove, bool? Complete, string? SyncToken) -> void
+Ignis.Plugins.Protocol.ItemsChangedParams.Remove.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Ignis.Plugins.Protocol.ItemsChangedParams.Remove.init -> void
+Ignis.Plugins.Protocol.ItemsChangedParams.SyncToken.get -> string?
+Ignis.Plugins.Protocol.ItemsChangedParams.SyncToken.init -> void
+Ignis.Plugins.Protocol.ItemsChangedParams.Upsert.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ItemDto!>?
+Ignis.Plugins.Protocol.ItemsChangedParams.Upsert.init -> void
+Ignis.Plugins.Protocol.ItemsLoadParams
+Ignis.Plugins.Protocol.ItemsLoadParams.<Clone>$() -> Ignis.Plugins.Protocol.ItemsLoadParams!
+Ignis.Plugins.Protocol.ItemsLoadParams.Deconstruct(out string? SyncToken) -> void
+Ignis.Plugins.Protocol.ItemsLoadParams.Equals(Ignis.Plugins.Protocol.ItemsLoadParams? other) -> bool
+Ignis.Plugins.Protocol.ItemsLoadParams.ItemsLoadParams(string? SyncToken) -> void
+Ignis.Plugins.Protocol.ItemsLoadParams.SyncToken.get -> string?
+Ignis.Plugins.Protocol.ItemsLoadParams.SyncToken.init -> void
+Ignis.Plugins.Protocol.ItemsLoadResult
+Ignis.Plugins.Protocol.ItemsLoadResult.<Clone>$() -> Ignis.Plugins.Protocol.ItemsLoadResult!
+Ignis.Plugins.Protocol.ItemsLoadResult.Complete.get -> bool
+Ignis.Plugins.Protocol.ItemsLoadResult.Complete.init -> void
+Ignis.Plugins.Protocol.ItemsLoadResult.Deconstruct(out string! Mode, out System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ItemDto!>! Items, out bool Complete, out string? SyncToken) -> void
+Ignis.Plugins.Protocol.ItemsLoadResult.Equals(Ignis.Plugins.Protocol.ItemsLoadResult? other) -> bool
+Ignis.Plugins.Protocol.ItemsLoadResult.Items.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ItemDto!>!
+Ignis.Plugins.Protocol.ItemsLoadResult.Items.init -> void
+Ignis.Plugins.Protocol.ItemsLoadResult.ItemsLoadResult(string! Mode, System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ItemDto!>! Items, bool Complete, string? SyncToken) -> void
+Ignis.Plugins.Protocol.ItemsLoadResult.Mode.get -> string!
+Ignis.Plugins.Protocol.ItemsLoadResult.Mode.init -> void
+Ignis.Plugins.Protocol.ItemsLoadResult.SyncToken.get -> string?
+Ignis.Plugins.Protocol.ItemsLoadResult.SyncToken.init -> void
+Ignis.Plugins.Protocol.JsonRpcConnection
+Ignis.Plugins.Protocol.JsonRpcConnection.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Ignis.Plugins.Protocol.JsonRpcConnection.Faulted -> System.Action<System.Exception!>?
+Ignis.Plugins.Protocol.JsonRpcConnection.JsonRpcConnection(System.IO.Stream! input, System.IO.Stream! output) -> void
+Ignis.Plugins.Protocol.JsonRpcConnection.NotifyAsync<TParams>(string! method, TParams p, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TParams>! pType, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Protocol.JsonRpcConnection.OnNotification<TParams>(string! method, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TParams>! pType, System.Func<TParams, System.Threading.Tasks.Task!>! handler) -> void
+Ignis.Plugins.Protocol.JsonRpcConnection.OnRequest<TParams, TResult>(string! method, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TParams>! pType, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResult>! rType, System.Func<TParams, System.Threading.CancellationToken, System.Threading.Tasks.Task<TResult>!>! handler) -> void
+Ignis.Plugins.Protocol.JsonRpcConnection.RequestAsync<TParams, TResult>(string! method, TParams p, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TParams>! pType, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResult>! rType, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<TResult>!
+Ignis.Plugins.Protocol.JsonRpcConnection.RequestUntilAnsweredAsync<TParams, TResult>(string! method, TParams p, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TParams>! pType, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResult>! rType, System.Threading.CancellationToken cancel) -> System.Threading.Tasks.Task<TResult>!
+Ignis.Plugins.Protocol.JsonRpcConnection.RunAsync(System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Protocol.JsonRpcException
+Ignis.Plugins.Protocol.JsonRpcException.Code.get -> int
+Ignis.Plugins.Protocol.JsonRpcException.JsonRpcException(int code, string! message) -> void
+Ignis.Plugins.Protocol.LaunchParams
+Ignis.Plugins.Protocol.LaunchParams.<Clone>$() -> Ignis.Plugins.Protocol.LaunchParams!
+Ignis.Plugins.Protocol.LaunchParams.Args.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Ignis.Plugins.Protocol.LaunchParams.Args.init -> void
+Ignis.Plugins.Protocol.LaunchParams.Command.get -> string!
+Ignis.Plugins.Protocol.LaunchParams.Command.init -> void
+Ignis.Plugins.Protocol.LaunchParams.Deconstruct(out string! Command, out System.Collections.Generic.IReadOnlyList<string!>? Args, out string? WorkingDirectory) -> void
+Ignis.Plugins.Protocol.LaunchParams.Equals(Ignis.Plugins.Protocol.LaunchParams? other) -> bool
+Ignis.Plugins.Protocol.LaunchParams.LaunchParams(string! Command, System.Collections.Generic.IReadOnlyList<string!>? Args, string? WorkingDirectory) -> void
+Ignis.Plugins.Protocol.LaunchParams.WorkingDirectory.get -> string?
+Ignis.Plugins.Protocol.LaunchParams.WorkingDirectory.init -> void
+Ignis.Plugins.Protocol.LogParams
+Ignis.Plugins.Protocol.LogParams.<Clone>$() -> Ignis.Plugins.Protocol.LogParams!
+Ignis.Plugins.Protocol.LogParams.Deconstruct(out string! Level, out string! Message, out string? Exception) -> void
+Ignis.Plugins.Protocol.LogParams.Equals(Ignis.Plugins.Protocol.LogParams? other) -> bool
+Ignis.Plugins.Protocol.LogParams.Exception.get -> string?
+Ignis.Plugins.Protocol.LogParams.Exception.init -> void
+Ignis.Plugins.Protocol.LogParams.Level.get -> string!
+Ignis.Plugins.Protocol.LogParams.Level.init -> void
+Ignis.Plugins.Protocol.LogParams.LogParams(string! Level, string! Message, string? Exception) -> void
+Ignis.Plugins.Protocol.LogParams.Message.get -> string!
+Ignis.Plugins.Protocol.LogParams.Message.init -> void
+Ignis.Plugins.Protocol.MessageTooLargeException
+Ignis.Plugins.Protocol.MessageTooLargeException.Bytes.get -> int
+Ignis.Plugins.Protocol.MessageTooLargeException.MessageTooLargeException(int bytes) -> void
+Ignis.Plugins.Protocol.NotifyParams
+Ignis.Plugins.Protocol.NotifyParams.<Clone>$() -> Ignis.Plugins.Protocol.NotifyParams!
+Ignis.Plugins.Protocol.NotifyParams.Deconstruct(out string! Title, out string! Message) -> void
+Ignis.Plugins.Protocol.NotifyParams.Equals(Ignis.Plugins.Protocol.NotifyParams? other) -> bool
+Ignis.Plugins.Protocol.NotifyParams.Message.get -> string!
+Ignis.Plugins.Protocol.NotifyParams.Message.init -> void
+Ignis.Plugins.Protocol.NotifyParams.NotifyParams(string! Title, string! Message) -> void
+Ignis.Plugins.Protocol.NotifyParams.Title.get -> string!
+Ignis.Plugins.Protocol.NotifyParams.Title.init -> void
+Ignis.Plugins.Protocol.OpenParams
+Ignis.Plugins.Protocol.OpenParams.<Clone>$() -> Ignis.Plugins.Protocol.OpenParams!
+Ignis.Plugins.Protocol.OpenParams.Deconstruct(out string! Target) -> void
+Ignis.Plugins.Protocol.OpenParams.Equals(Ignis.Plugins.Protocol.OpenParams? other) -> bool
+Ignis.Plugins.Protocol.OpenParams.OpenParams(string! Target) -> void
+Ignis.Plugins.Protocol.OpenParams.Target.get -> string!
+Ignis.Plugins.Protocol.OpenParams.Target.init -> void
+Ignis.Plugins.Protocol.PluginCapabilities
+Ignis.Plugins.Protocol.PluginCapabilities.<Clone>$() -> Ignis.Plugins.Protocol.PluginCapabilities!
+Ignis.Plugins.Protocol.PluginCapabilities.Deconstruct(out bool Query, out bool Items, out bool Fallback) -> void
+Ignis.Plugins.Protocol.PluginCapabilities.Equals(Ignis.Plugins.Protocol.PluginCapabilities? other) -> bool
+Ignis.Plugins.Protocol.PluginCapabilities.Fallback.get -> bool
+Ignis.Plugins.Protocol.PluginCapabilities.Fallback.init -> void
+Ignis.Plugins.Protocol.PluginCapabilities.Items.get -> bool
+Ignis.Plugins.Protocol.PluginCapabilities.Items.init -> void
+Ignis.Plugins.Protocol.PluginCapabilities.PluginCapabilities(bool Query, bool Items, bool Fallback) -> void
+Ignis.Plugins.Protocol.PluginCapabilities.Query.get -> bool
+Ignis.Plugins.Protocol.PluginCapabilities.Query.init -> void
+Ignis.Plugins.Protocol.PluginSettingsValues
+Ignis.Plugins.Protocol.PluginSettingsValues.<Clone>$() -> Ignis.Plugins.Protocol.PluginSettingsValues!
+Ignis.Plugins.Protocol.PluginSettingsValues.Deconstruct(out System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! Values, out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Secrets) -> void
+Ignis.Plugins.Protocol.PluginSettingsValues.Equals(Ignis.Plugins.Protocol.PluginSettingsValues? other) -> bool
+Ignis.Plugins.Protocol.PluginSettingsValues.PluginSettingsValues(System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! Values, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Secrets) -> void
+Ignis.Plugins.Protocol.PluginSettingsValues.Secrets.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+Ignis.Plugins.Protocol.PluginSettingsValues.Secrets.init -> void
+Ignis.Plugins.Protocol.PluginSettingsValues.Values.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Ignis.Plugins.Protocol.PluginSettingsValues.Values.init -> void
+Ignis.Plugins.Protocol.PreviewDto
+Ignis.Plugins.Protocol.PreviewDto.<Clone>$() -> Ignis.Plugins.Protocol.PreviewDto!
+Ignis.Plugins.Protocol.PreviewDto.Deconstruct(out string? Markdown, out string? Text, out string? Image) -> void
+Ignis.Plugins.Protocol.PreviewDto.Equals(Ignis.Plugins.Protocol.PreviewDto? other) -> bool
+Ignis.Plugins.Protocol.PreviewDto.Image.get -> string?
+Ignis.Plugins.Protocol.PreviewDto.Image.init -> void
+Ignis.Plugins.Protocol.PreviewDto.Markdown.get -> string?
+Ignis.Plugins.Protocol.PreviewDto.Markdown.init -> void
+Ignis.Plugins.Protocol.PreviewDto.PreviewDto(string? Markdown, string? Text, string? Image) -> void
+Ignis.Plugins.Protocol.PreviewDto.Text.get -> string?
+Ignis.Plugins.Protocol.PreviewDto.Text.init -> void
+Ignis.Plugins.Protocol.ProtocolInfo
+Ignis.Plugins.Protocol.ProtocolJsonContext
+Ignis.Plugins.Protocol.ProtocolJsonContext.ActionDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ActionDto!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.CancelParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.CancelParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ClipboardTextResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ClipboardTextResult!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ConfirmDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ConfirmDto!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.DictionaryStringString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string!, string!>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.EmptyParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.EmptyParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.EmptyResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.EmptyResult!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IReadOnlyDictionaryStringString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string!, string!>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IReadOnlyListActionDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ActionDto!>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IReadOnlyListInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<int>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IReadOnlyListItemDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ItemDto!>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IReadOnlyListResultDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ResultDto!>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string!>!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.IconDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.IconDto!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.InitializeParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.InitializeParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.InitializeResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.InitializeResult!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.Int32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.InvokeActionParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.InvokeActionParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.InvokeActionResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.InvokeActionResult!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ItemDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ItemDto!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ItemsChangedParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ItemsChangedParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ItemsLoadParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ItemsLoadParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ItemsLoadResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ItemsLoadResult!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.LaunchParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.LaunchParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.LogParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.LogParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.NotifyParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.NotifyParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.NullableInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int?>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.OpenParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.OpenParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.PluginCapabilities.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.PluginCapabilities!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.PluginSettingsValues.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.PluginSettingsValues!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.PreviewDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.PreviewDto!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ProtocolJsonContext() -> void
+Ignis.Plugins.Protocol.ProtocolJsonContext.ProtocolJsonContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Ignis.Plugins.Protocol.ProtocolJsonContext.QueryCancelParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.QueryCancelParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.QueryParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.QueryParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.QueryResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.QueryResult!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ResultDto.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ResultDto!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.ResultsUpdateParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.ResultsUpdateParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.SecretSetParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.SecretSetParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.SettingsChangedParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.SettingsChangedParams!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string!>!
+Ignis.Plugins.Protocol.ProtocolJsonContext.TextParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Ignis.Plugins.Protocol.TextParams!>!
+Ignis.Plugins.Protocol.QueryCancelParams
+Ignis.Plugins.Protocol.QueryCancelParams.<Clone>$() -> Ignis.Plugins.Protocol.QueryCancelParams!
+Ignis.Plugins.Protocol.QueryCancelParams.Deconstruct(out string! QueryId) -> void
+Ignis.Plugins.Protocol.QueryCancelParams.Equals(Ignis.Plugins.Protocol.QueryCancelParams? other) -> bool
+Ignis.Plugins.Protocol.QueryCancelParams.QueryCancelParams(string! QueryId) -> void
+Ignis.Plugins.Protocol.QueryCancelParams.QueryId.get -> string!
+Ignis.Plugins.Protocol.QueryCancelParams.QueryId.init -> void
+Ignis.Plugins.Protocol.QueryParams
+Ignis.Plugins.Protocol.QueryParams.<Clone>$() -> Ignis.Plugins.Protocol.QueryParams!
+Ignis.Plugins.Protocol.QueryParams.Deconstruct(out string! QueryId, out string! Text, out string? Keyword, out string! Reason) -> void
+Ignis.Plugins.Protocol.QueryParams.Equals(Ignis.Plugins.Protocol.QueryParams? other) -> bool
+Ignis.Plugins.Protocol.QueryParams.Keyword.get -> string?
+Ignis.Plugins.Protocol.QueryParams.Keyword.init -> void
+Ignis.Plugins.Protocol.QueryParams.QueryId.get -> string!
+Ignis.Plugins.Protocol.QueryParams.QueryId.init -> void
+Ignis.Plugins.Protocol.QueryParams.QueryParams(string! QueryId, string! Text, string? Keyword, string! Reason) -> void
+Ignis.Plugins.Protocol.QueryParams.Reason.get -> string!
+Ignis.Plugins.Protocol.QueryParams.Reason.init -> void
+Ignis.Plugins.Protocol.QueryParams.Text.get -> string!
+Ignis.Plugins.Protocol.QueryParams.Text.init -> void
+Ignis.Plugins.Protocol.QueryResult
+Ignis.Plugins.Protocol.QueryResult.<Clone>$() -> Ignis.Plugins.Protocol.QueryResult!
+Ignis.Plugins.Protocol.QueryResult.Deconstruct(out System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ResultDto!>! Results, out bool Done) -> void
+Ignis.Plugins.Protocol.QueryResult.Done.get -> bool
+Ignis.Plugins.Protocol.QueryResult.Done.init -> void
+Ignis.Plugins.Protocol.QueryResult.Equals(Ignis.Plugins.Protocol.QueryResult? other) -> bool
+Ignis.Plugins.Protocol.QueryResult.QueryResult(System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ResultDto!>! Results, bool Done) -> void
+Ignis.Plugins.Protocol.QueryResult.Results.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ResultDto!>!
+Ignis.Plugins.Protocol.QueryResult.Results.init -> void
+Ignis.Plugins.Protocol.ResultDto
+Ignis.Plugins.Protocol.ResultDto.<Clone>$() -> Ignis.Plugins.Protocol.ResultDto!
+Ignis.Plugins.Protocol.ResultDto.Actions.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ActionDto!>?
+Ignis.Plugins.Protocol.ResultDto.Actions.init -> void
+Ignis.Plugins.Protocol.ResultDto.Autocomplete.get -> string?
+Ignis.Plugins.Protocol.ResultDto.Autocomplete.init -> void
+Ignis.Plugins.Protocol.ResultDto.Deconstruct(out string! Id, out string! Title, out string? Subtitle, out Ignis.Plugins.Protocol.IconDto? Icon, out int? Score, out string? Autocomplete, out Ignis.Plugins.Protocol.PreviewDto? Preview, out System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ActionDto!>? Actions) -> void
+Ignis.Plugins.Protocol.ResultDto.Equals(Ignis.Plugins.Protocol.ResultDto? other) -> bool
+Ignis.Plugins.Protocol.ResultDto.Icon.get -> Ignis.Plugins.Protocol.IconDto?
+Ignis.Plugins.Protocol.ResultDto.Icon.init -> void
+Ignis.Plugins.Protocol.ResultDto.Id.get -> string!
+Ignis.Plugins.Protocol.ResultDto.Id.init -> void
+Ignis.Plugins.Protocol.ResultDto.Preview.get -> Ignis.Plugins.Protocol.PreviewDto?
+Ignis.Plugins.Protocol.ResultDto.Preview.init -> void
+Ignis.Plugins.Protocol.ResultDto.ResultDto(string! Id, string! Title, string? Subtitle, Ignis.Plugins.Protocol.IconDto? Icon, int? Score, string? Autocomplete, Ignis.Plugins.Protocol.PreviewDto? Preview, System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ActionDto!>? Actions) -> void
+Ignis.Plugins.Protocol.ResultDto.Score.get -> int?
+Ignis.Plugins.Protocol.ResultDto.Score.init -> void
+Ignis.Plugins.Protocol.ResultDto.Subtitle.get -> string?
+Ignis.Plugins.Protocol.ResultDto.Subtitle.init -> void
+Ignis.Plugins.Protocol.ResultDto.Title.get -> string!
+Ignis.Plugins.Protocol.ResultDto.Title.init -> void
+Ignis.Plugins.Protocol.ResultsUpdateParams
+Ignis.Plugins.Protocol.ResultsUpdateParams.<Clone>$() -> Ignis.Plugins.Protocol.ResultsUpdateParams!
+Ignis.Plugins.Protocol.ResultsUpdateParams.Deconstruct(out string! QueryId, out System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ResultDto!>! Results, out System.Collections.Generic.IReadOnlyList<string!>? Remove, out bool Done) -> void
+Ignis.Plugins.Protocol.ResultsUpdateParams.Done.get -> bool
+Ignis.Plugins.Protocol.ResultsUpdateParams.Done.init -> void
+Ignis.Plugins.Protocol.ResultsUpdateParams.Equals(Ignis.Plugins.Protocol.ResultsUpdateParams? other) -> bool
+Ignis.Plugins.Protocol.ResultsUpdateParams.QueryId.get -> string!
+Ignis.Plugins.Protocol.ResultsUpdateParams.QueryId.init -> void
+Ignis.Plugins.Protocol.ResultsUpdateParams.Remove.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Ignis.Plugins.Protocol.ResultsUpdateParams.Remove.init -> void
+Ignis.Plugins.Protocol.ResultsUpdateParams.Results.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ResultDto!>!
+Ignis.Plugins.Protocol.ResultsUpdateParams.Results.init -> void
+Ignis.Plugins.Protocol.ResultsUpdateParams.ResultsUpdateParams(string! QueryId, System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Protocol.ResultDto!>! Results, System.Collections.Generic.IReadOnlyList<string!>? Remove, bool Done) -> void
+Ignis.Plugins.Protocol.SecretSetParams
+Ignis.Plugins.Protocol.SecretSetParams.<Clone>$() -> Ignis.Plugins.Protocol.SecretSetParams!
+Ignis.Plugins.Protocol.SecretSetParams.Deconstruct(out string! Key, out string? Value) -> void
+Ignis.Plugins.Protocol.SecretSetParams.Equals(Ignis.Plugins.Protocol.SecretSetParams? other) -> bool
+Ignis.Plugins.Protocol.SecretSetParams.Key.get -> string!
+Ignis.Plugins.Protocol.SecretSetParams.Key.init -> void
+Ignis.Plugins.Protocol.SecretSetParams.SecretSetParams(string! Key, string? Value) -> void
+Ignis.Plugins.Protocol.SecretSetParams.Value.get -> string?
+Ignis.Plugins.Protocol.SecretSetParams.Value.init -> void
+Ignis.Plugins.Protocol.SettingsChangedParams
+Ignis.Plugins.Protocol.SettingsChangedParams.<Clone>$() -> Ignis.Plugins.Protocol.SettingsChangedParams!
+Ignis.Plugins.Protocol.SettingsChangedParams.Deconstruct(out System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! Values) -> void
+Ignis.Plugins.Protocol.SettingsChangedParams.Equals(Ignis.Plugins.Protocol.SettingsChangedParams? other) -> bool
+Ignis.Plugins.Protocol.SettingsChangedParams.SettingsChangedParams(System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>! Values) -> void
+Ignis.Plugins.Protocol.SettingsChangedParams.Values.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+Ignis.Plugins.Protocol.SettingsChangedParams.Values.init -> void
+Ignis.Plugins.Protocol.TextParams
+Ignis.Plugins.Protocol.TextParams.<Clone>$() -> Ignis.Plugins.Protocol.TextParams!
+Ignis.Plugins.Protocol.TextParams.Deconstruct(out string! Text) -> void
+Ignis.Plugins.Protocol.TextParams.Equals(Ignis.Plugins.Protocol.TextParams? other) -> bool
+Ignis.Plugins.Protocol.TextParams.Text.get -> string!
+Ignis.Plugins.Protocol.TextParams.Text.init -> void
+Ignis.Plugins.Protocol.TextParams.TextParams(string! Text) -> void
+const Ignis.Plugins.Protocol.JsonRpcConnection.MaxRequestsInFlight = 64 -> int
+const Ignis.Plugins.Protocol.JsonRpcConnection.NotificationQueueCapacity = 256 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.CancelRequest = "$/cancelRequest" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostAllowForeground = "host/allowForeground" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostClipboardGet = "host/clipboard/get" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostClipboardSet = "host/clipboard/set" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostLaunch = "host/launch" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostNotify = "host/notify" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostOpen = "host/open" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostPaste = "host/paste" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostSecretsSet = "host/secrets/set" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostSetQuery = "host/setQuery" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.HostSettingsGet = "host/settings/get" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.Initialize = "initialize" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.InternalError = -32603 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.InvalidParams = -32602 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.InvokeAction = "invokeAction" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.ItemsChanged = "items/changed" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.ItemsLoad = "items/load" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.Log = "log" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.MaxMessageBytes = 4194304 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.MethodNotFound = -32601 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.NotAvailable = -32004 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.PermissionDenied = -32002 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.Query = "query" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.QueryCancel = "query/cancel" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.RateLimited = -32003 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.RequestCancelled = -32800 -> int
+const Ignis.Plugins.Protocol.ProtocolInfo.ResultsUpdate = "results/update" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.SettingsChanged = "settings/changed" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.Shutdown = "shutdown" -> string!
+const Ignis.Plugins.Protocol.ProtocolInfo.UnsupportedProtocol = -32001 -> int
+override Ignis.Plugins.Protocol.ActionDto.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ActionDto.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ActionDto.ToString() -> string!
+override Ignis.Plugins.Protocol.CancelParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.CancelParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.CancelParams.ToString() -> string!
+override Ignis.Plugins.Protocol.ClipboardTextResult.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ClipboardTextResult.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ClipboardTextResult.ToString() -> string!
+override Ignis.Plugins.Protocol.ConfirmDto.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ConfirmDto.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ConfirmDto.ToString() -> string!
+override Ignis.Plugins.Protocol.EmptyParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.EmptyParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.EmptyParams.ToString() -> string!
+override Ignis.Plugins.Protocol.EmptyResult.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.EmptyResult.GetHashCode() -> int
+override Ignis.Plugins.Protocol.EmptyResult.ToString() -> string!
+override Ignis.Plugins.Protocol.IconDto.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.IconDto.GetHashCode() -> int
+override Ignis.Plugins.Protocol.IconDto.ToString() -> string!
+override Ignis.Plugins.Protocol.InitializeParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.InitializeParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.InitializeParams.ToString() -> string!
+override Ignis.Plugins.Protocol.InitializeResult.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.InitializeResult.GetHashCode() -> int
+override Ignis.Plugins.Protocol.InitializeResult.ToString() -> string!
+override Ignis.Plugins.Protocol.InvokeActionParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.InvokeActionParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.InvokeActionParams.ToString() -> string!
+override Ignis.Plugins.Protocol.InvokeActionResult.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.InvokeActionResult.GetHashCode() -> int
+override Ignis.Plugins.Protocol.InvokeActionResult.ToString() -> string!
+override Ignis.Plugins.Protocol.ItemDto.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ItemDto.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ItemDto.ToString() -> string!
+override Ignis.Plugins.Protocol.ItemsChangedParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ItemsChangedParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ItemsChangedParams.ToString() -> string!
+override Ignis.Plugins.Protocol.ItemsLoadParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ItemsLoadParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ItemsLoadParams.ToString() -> string!
+override Ignis.Plugins.Protocol.ItemsLoadResult.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ItemsLoadResult.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ItemsLoadResult.ToString() -> string!
+override Ignis.Plugins.Protocol.LaunchParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.LaunchParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.LaunchParams.ToString() -> string!
+override Ignis.Plugins.Protocol.LogParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.LogParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.LogParams.ToString() -> string!
+override Ignis.Plugins.Protocol.NotifyParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.NotifyParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.NotifyParams.ToString() -> string!
+override Ignis.Plugins.Protocol.OpenParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.OpenParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.OpenParams.ToString() -> string!
+override Ignis.Plugins.Protocol.PluginCapabilities.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.PluginCapabilities.GetHashCode() -> int
+override Ignis.Plugins.Protocol.PluginCapabilities.ToString() -> string!
+override Ignis.Plugins.Protocol.PluginSettingsValues.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.PluginSettingsValues.GetHashCode() -> int
+override Ignis.Plugins.Protocol.PluginSettingsValues.ToString() -> string!
+override Ignis.Plugins.Protocol.PreviewDto.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.PreviewDto.GetHashCode() -> int
+override Ignis.Plugins.Protocol.PreviewDto.ToString() -> string!
+override Ignis.Plugins.Protocol.ProtocolJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Ignis.Plugins.Protocol.QueryCancelParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.QueryCancelParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.QueryCancelParams.ToString() -> string!
+override Ignis.Plugins.Protocol.QueryParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.QueryParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.QueryParams.ToString() -> string!
+override Ignis.Plugins.Protocol.QueryResult.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.QueryResult.GetHashCode() -> int
+override Ignis.Plugins.Protocol.QueryResult.ToString() -> string!
+override Ignis.Plugins.Protocol.ResultDto.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ResultDto.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ResultDto.ToString() -> string!
+override Ignis.Plugins.Protocol.ResultsUpdateParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.ResultsUpdateParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.ResultsUpdateParams.ToString() -> string!
+override Ignis.Plugins.Protocol.SecretSetParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.SecretSetParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.SecretSetParams.ToString() -> string!
+override Ignis.Plugins.Protocol.SettingsChangedParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.SettingsChangedParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.SettingsChangedParams.ToString() -> string!
+override Ignis.Plugins.Protocol.TextParams.Equals(object? obj) -> bool
+override Ignis.Plugins.Protocol.TextParams.GetHashCode() -> int
+override Ignis.Plugins.Protocol.TextParams.ToString() -> string!
+static Ignis.Plugins.Protocol.ActionDto.operator !=(Ignis.Plugins.Protocol.ActionDto? left, Ignis.Plugins.Protocol.ActionDto? right) -> bool
+static Ignis.Plugins.Protocol.ActionDto.operator ==(Ignis.Plugins.Protocol.ActionDto? left, Ignis.Plugins.Protocol.ActionDto? right) -> bool
+static Ignis.Plugins.Protocol.CancelParams.operator !=(Ignis.Plugins.Protocol.CancelParams? left, Ignis.Plugins.Protocol.CancelParams? right) -> bool
+static Ignis.Plugins.Protocol.CancelParams.operator ==(Ignis.Plugins.Protocol.CancelParams? left, Ignis.Plugins.Protocol.CancelParams? right) -> bool
+static Ignis.Plugins.Protocol.ClipboardTextResult.operator !=(Ignis.Plugins.Protocol.ClipboardTextResult? left, Ignis.Plugins.Protocol.ClipboardTextResult? right) -> bool
+static Ignis.Plugins.Protocol.ClipboardTextResult.operator ==(Ignis.Plugins.Protocol.ClipboardTextResult? left, Ignis.Plugins.Protocol.ClipboardTextResult? right) -> bool
+static Ignis.Plugins.Protocol.ConfirmDto.operator !=(Ignis.Plugins.Protocol.ConfirmDto? left, Ignis.Plugins.Protocol.ConfirmDto? right) -> bool
+static Ignis.Plugins.Protocol.ConfirmDto.operator ==(Ignis.Plugins.Protocol.ConfirmDto? left, Ignis.Plugins.Protocol.ConfirmDto? right) -> bool
+static Ignis.Plugins.Protocol.EmptyParams.operator !=(Ignis.Plugins.Protocol.EmptyParams? left, Ignis.Plugins.Protocol.EmptyParams? right) -> bool
+static Ignis.Plugins.Protocol.EmptyParams.operator ==(Ignis.Plugins.Protocol.EmptyParams? left, Ignis.Plugins.Protocol.EmptyParams? right) -> bool
+static Ignis.Plugins.Protocol.EmptyResult.operator !=(Ignis.Plugins.Protocol.EmptyResult? left, Ignis.Plugins.Protocol.EmptyResult? right) -> bool
+static Ignis.Plugins.Protocol.EmptyResult.operator ==(Ignis.Plugins.Protocol.EmptyResult? left, Ignis.Plugins.Protocol.EmptyResult? right) -> bool
+static Ignis.Plugins.Protocol.IconDto.operator !=(Ignis.Plugins.Protocol.IconDto? left, Ignis.Plugins.Protocol.IconDto? right) -> bool
+static Ignis.Plugins.Protocol.IconDto.operator ==(Ignis.Plugins.Protocol.IconDto? left, Ignis.Plugins.Protocol.IconDto? right) -> bool
+static Ignis.Plugins.Protocol.InitializeParams.operator !=(Ignis.Plugins.Protocol.InitializeParams? left, Ignis.Plugins.Protocol.InitializeParams? right) -> bool
+static Ignis.Plugins.Protocol.InitializeParams.operator ==(Ignis.Plugins.Protocol.InitializeParams? left, Ignis.Plugins.Protocol.InitializeParams? right) -> bool
+static Ignis.Plugins.Protocol.InitializeResult.operator !=(Ignis.Plugins.Protocol.InitializeResult? left, Ignis.Plugins.Protocol.InitializeResult? right) -> bool
+static Ignis.Plugins.Protocol.InitializeResult.operator ==(Ignis.Plugins.Protocol.InitializeResult? left, Ignis.Plugins.Protocol.InitializeResult? right) -> bool
+static Ignis.Plugins.Protocol.InvokeActionParams.operator !=(Ignis.Plugins.Protocol.InvokeActionParams? left, Ignis.Plugins.Protocol.InvokeActionParams? right) -> bool
+static Ignis.Plugins.Protocol.InvokeActionParams.operator ==(Ignis.Plugins.Protocol.InvokeActionParams? left, Ignis.Plugins.Protocol.InvokeActionParams? right) -> bool
+static Ignis.Plugins.Protocol.InvokeActionResult.operator !=(Ignis.Plugins.Protocol.InvokeActionResult? left, Ignis.Plugins.Protocol.InvokeActionResult? right) -> bool
+static Ignis.Plugins.Protocol.InvokeActionResult.operator ==(Ignis.Plugins.Protocol.InvokeActionResult? left, Ignis.Plugins.Protocol.InvokeActionResult? right) -> bool
+static Ignis.Plugins.Protocol.ItemDto.operator !=(Ignis.Plugins.Protocol.ItemDto? left, Ignis.Plugins.Protocol.ItemDto? right) -> bool
+static Ignis.Plugins.Protocol.ItemDto.operator ==(Ignis.Plugins.Protocol.ItemDto? left, Ignis.Plugins.Protocol.ItemDto? right) -> bool
+static Ignis.Plugins.Protocol.ItemsChangedParams.operator !=(Ignis.Plugins.Protocol.ItemsChangedParams? left, Ignis.Plugins.Protocol.ItemsChangedParams? right) -> bool
+static Ignis.Plugins.Protocol.ItemsChangedParams.operator ==(Ignis.Plugins.Protocol.ItemsChangedParams? left, Ignis.Plugins.Protocol.ItemsChangedParams? right) -> bool
+static Ignis.Plugins.Protocol.ItemsLoadParams.operator !=(Ignis.Plugins.Protocol.ItemsLoadParams? left, Ignis.Plugins.Protocol.ItemsLoadParams? right) -> bool
+static Ignis.Plugins.Protocol.ItemsLoadParams.operator ==(Ignis.Plugins.Protocol.ItemsLoadParams? left, Ignis.Plugins.Protocol.ItemsLoadParams? right) -> bool
+static Ignis.Plugins.Protocol.ItemsLoadResult.operator !=(Ignis.Plugins.Protocol.ItemsLoadResult? left, Ignis.Plugins.Protocol.ItemsLoadResult? right) -> bool
+static Ignis.Plugins.Protocol.ItemsLoadResult.operator ==(Ignis.Plugins.Protocol.ItemsLoadResult? left, Ignis.Plugins.Protocol.ItemsLoadResult? right) -> bool
+static Ignis.Plugins.Protocol.LaunchParams.operator !=(Ignis.Plugins.Protocol.LaunchParams? left, Ignis.Plugins.Protocol.LaunchParams? right) -> bool
+static Ignis.Plugins.Protocol.LaunchParams.operator ==(Ignis.Plugins.Protocol.LaunchParams? left, Ignis.Plugins.Protocol.LaunchParams? right) -> bool
+static Ignis.Plugins.Protocol.LogParams.operator !=(Ignis.Plugins.Protocol.LogParams? left, Ignis.Plugins.Protocol.LogParams? right) -> bool
+static Ignis.Plugins.Protocol.LogParams.operator ==(Ignis.Plugins.Protocol.LogParams? left, Ignis.Plugins.Protocol.LogParams? right) -> bool
+static Ignis.Plugins.Protocol.NotifyParams.operator !=(Ignis.Plugins.Protocol.NotifyParams? left, Ignis.Plugins.Protocol.NotifyParams? right) -> bool
+static Ignis.Plugins.Protocol.NotifyParams.operator ==(Ignis.Plugins.Protocol.NotifyParams? left, Ignis.Plugins.Protocol.NotifyParams? right) -> bool
+static Ignis.Plugins.Protocol.OpenParams.operator !=(Ignis.Plugins.Protocol.OpenParams? left, Ignis.Plugins.Protocol.OpenParams? right) -> bool
+static Ignis.Plugins.Protocol.OpenParams.operator ==(Ignis.Plugins.Protocol.OpenParams? left, Ignis.Plugins.Protocol.OpenParams? right) -> bool
+static Ignis.Plugins.Protocol.PluginCapabilities.operator !=(Ignis.Plugins.Protocol.PluginCapabilities? left, Ignis.Plugins.Protocol.PluginCapabilities? right) -> bool
+static Ignis.Plugins.Protocol.PluginCapabilities.operator ==(Ignis.Plugins.Protocol.PluginCapabilities? left, Ignis.Plugins.Protocol.PluginCapabilities? right) -> bool
+static Ignis.Plugins.Protocol.PluginSettingsValues.operator !=(Ignis.Plugins.Protocol.PluginSettingsValues? left, Ignis.Plugins.Protocol.PluginSettingsValues? right) -> bool
+static Ignis.Plugins.Protocol.PluginSettingsValues.operator ==(Ignis.Plugins.Protocol.PluginSettingsValues? left, Ignis.Plugins.Protocol.PluginSettingsValues? right) -> bool
+static Ignis.Plugins.Protocol.PreviewDto.operator !=(Ignis.Plugins.Protocol.PreviewDto? left, Ignis.Plugins.Protocol.PreviewDto? right) -> bool
+static Ignis.Plugins.Protocol.PreviewDto.operator ==(Ignis.Plugins.Protocol.PreviewDto? left, Ignis.Plugins.Protocol.PreviewDto? right) -> bool
+static Ignis.Plugins.Protocol.ProtocolInfo.SupportedVersions.get -> System.Collections.Generic.IReadOnlyList<int>!
+static Ignis.Plugins.Protocol.ProtocolJsonContext.Default.get -> Ignis.Plugins.Protocol.ProtocolJsonContext!
+static Ignis.Plugins.Protocol.QueryCancelParams.operator !=(Ignis.Plugins.Protocol.QueryCancelParams? left, Ignis.Plugins.Protocol.QueryCancelParams? right) -> bool
+static Ignis.Plugins.Protocol.QueryCancelParams.operator ==(Ignis.Plugins.Protocol.QueryCancelParams? left, Ignis.Plugins.Protocol.QueryCancelParams? right) -> bool
+static Ignis.Plugins.Protocol.QueryParams.operator !=(Ignis.Plugins.Protocol.QueryParams? left, Ignis.Plugins.Protocol.QueryParams? right) -> bool
+static Ignis.Plugins.Protocol.QueryParams.operator ==(Ignis.Plugins.Protocol.QueryParams? left, Ignis.Plugins.Protocol.QueryParams? right) -> bool
+static Ignis.Plugins.Protocol.QueryResult.operator !=(Ignis.Plugins.Protocol.QueryResult? left, Ignis.Plugins.Protocol.QueryResult? right) -> bool
+static Ignis.Plugins.Protocol.QueryResult.operator ==(Ignis.Plugins.Protocol.QueryResult? left, Ignis.Plugins.Protocol.QueryResult? right) -> bool
+static Ignis.Plugins.Protocol.ResultDto.operator !=(Ignis.Plugins.Protocol.ResultDto? left, Ignis.Plugins.Protocol.ResultDto? right) -> bool
+static Ignis.Plugins.Protocol.ResultDto.operator ==(Ignis.Plugins.Protocol.ResultDto? left, Ignis.Plugins.Protocol.ResultDto? right) -> bool
+static Ignis.Plugins.Protocol.ResultsUpdateParams.operator !=(Ignis.Plugins.Protocol.ResultsUpdateParams? left, Ignis.Plugins.Protocol.ResultsUpdateParams? right) -> bool
+static Ignis.Plugins.Protocol.ResultsUpdateParams.operator ==(Ignis.Plugins.Protocol.ResultsUpdateParams? left, Ignis.Plugins.Protocol.ResultsUpdateParams? right) -> bool
+static Ignis.Plugins.Protocol.SecretSetParams.operator !=(Ignis.Plugins.Protocol.SecretSetParams? left, Ignis.Plugins.Protocol.SecretSetParams? right) -> bool
+static Ignis.Plugins.Protocol.SecretSetParams.operator ==(Ignis.Plugins.Protocol.SecretSetParams? left, Ignis.Plugins.Protocol.SecretSetParams? right) -> bool
+static Ignis.Plugins.Protocol.SettingsChangedParams.operator !=(Ignis.Plugins.Protocol.SettingsChangedParams? left, Ignis.Plugins.Protocol.SettingsChangedParams? right) -> bool
+static Ignis.Plugins.Protocol.SettingsChangedParams.operator ==(Ignis.Plugins.Protocol.SettingsChangedParams? left, Ignis.Plugins.Protocol.SettingsChangedParams? right) -> bool
+static Ignis.Plugins.Protocol.TextParams.operator !=(Ignis.Plugins.Protocol.TextParams? left, Ignis.Plugins.Protocol.TextParams? right) -> bool
+static Ignis.Plugins.Protocol.TextParams.operator ==(Ignis.Plugins.Protocol.TextParams? left, Ignis.Plugins.Protocol.TextParams? right) -> bool

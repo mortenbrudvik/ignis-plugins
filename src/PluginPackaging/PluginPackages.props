@@ -1,0 +1,59 @@
+<Project>
+  <!--
+    What the NuGet packages of the plugin SDK have in common: Ignis.Plugins.Protocol, Ignis.Plugins.Sdk and
+    Ignis.Plugins.Templates. Each project imports this file and, for its README, sets
+    <IgnisPackageReadme>README.Sdk.md</IgnisPackageReadme> (a file in this folder). Only `dotnet pack` looks at any of
+    this; the tests and tools reference the projects themselves, not the packages.
+
+    IgnisPluginSdkVersion is the one version of all the packages (SemVer, independent of the Ignis app's own version).
+    IgnisPluginMinIgnisVersion is the Ignis release the template's plugin.json asks for in minIgnisVersion.
+
+    LICENSE.txt in this folder is packed into the root of each package. It is the same MIT license as LICENSE in the
+    repository root; change both together.
+  -->
+  <PropertyGroup>
+    <IgnisPluginSdkVersion>1.0.0</IgnisPluginSdkVersion>
+    <IgnisPluginMinIgnisVersion>2.1.0</IgnisPluginMinIgnisVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version>$(IgnisPluginSdkVersion)</Version>
+    <Authors>Morten Brudvik</Authors>
+    <Copyright>Copyright (c) 2026 Morten Brudvik</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>ignis plugin launcher sdk</PackageTags>
+    <PackageProjectUrl>https://brudvik.com/ignis/plugins</PackageProjectUrl>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <!-- The nuspec's repository element (with the commit) and SourceLink, which the SDK builds in for GitHub. Sources
+         that git does not track are embedded in the PDB. -->
+    <RepositoryUrl>https://github.com/mortenbrudvik/ignis-plugins</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- The embedded PDBs name each source file. In Release (every pack, here or in CI) the repository's folder is
+       written as /_/, so a package never shows the folder it was built in (DeterministicSourcePaths makes SourceLink's map
+       use /_/ too); Debug builds keep the real
+       paths for debugging. build/pack-plugin-sdk.ps1 checks the packed DLLs for it. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <_IgnisRepositoryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</_IgnisRepositoryRoot>
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+    <PathMap Condition="'$(PathMap)' == ''">$(_IgnisRepositoryRoot)=/_/</PathMap>
+    <PathMap Condition="'$(PathMap)' != '' and !$(PathMap.Contains('$(_IgnisRepositoryRoot)='))">$(_IgnisRepositoryRoot)=/_/,$(PathMap)</PathMap>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)LICENSE.txt" Pack="true" PackagePath="" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)icon.png" Pack="true" PackagePath="" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)$(IgnisPackageReadme)" Pack="true" PackagePath="README.md" Visible="false"
+          Condition="'$(IgnisPackageReadme)' != ''" />
+  </ItemGroup>
+</Project>

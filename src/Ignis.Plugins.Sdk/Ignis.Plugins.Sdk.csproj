@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\PluginPackaging\PluginPackages.props" />
+
+  <PropertyGroup>
+    <IgnisPackageReadme>README.Sdk.md</IgnisPackageReadme>
+    <!-- net8.0 like the protocol library, so plugins written against this SDK (Native-AOT included) can use it. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <Description>The C# SDK for writing Ignis plugins that run as separate processes</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ignis.Plugins.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ignis.Plugins.Protocol\Ignis.Plugins.Protocol.csproj" />
+  </ItemGroup>
+
+  <!-- NuGet imports build/<PackageId>.targets into every project that references the package: dotnet publish then
+       writes the plugin ZIP. -->
+  <ItemGroup>
+    <None Update="build\Ignis.Plugins.Sdk.targets" Pack="true" PackagePath="build\Ignis.Plugins.Sdk.targets" />
+  </ItemGroup>
+
+  <!-- The public API baseline. PublicAPI.Shipped.txt lists the public API of the released packages, and
+       PublicAPI.Unshipped.txt what is public and not yet released (before 1.0.0, all of it). A change to the public
+       API fails the build until it is written into Unshipped. CS1591: everything public has its doc comment. -->
+  <PropertyGroup>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0016;RS0017;RS0026;RS0027;RS0036;RS0037;CS1591</WarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

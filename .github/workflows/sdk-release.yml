@@ -1,0 +1,97 @@
+name: SDK release
+
+# Releases the plugin SDK packages (Ignis.Plugins.Protocol, Ignis.Plugins.Sdk, Ignis.Plugins.Templates) to nuget.org
+# when a tag sdk-v<version> is pushed. Run by hand it is a dry run.
+on:
+  push:
+    tags: [ 'sdk-v*' ]
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore Ignis.Plugins.sln
+
+    - name: Build
+      run: dotnet build Ignis.Plugins.sln --no-restore --configuration Release
+
+    - name: Test
+      run: dotnet test tests/Ignis.Plugins.Tests/Ignis.Plugins.Tests.csproj --no-build --configuration Release --verbosity normal
+
+    # The Ignis release is not in this repository, so its version is checked by hand (docs/RELEASING.md), not here.
+    - name: Check the release
+      shell: pwsh
+      env:
+        # The tag on a tag push; empty on a manual run, which skips the tag check.
+        RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+      run: pwsh build/check-sdk-release.ps1 -Tag "$env:RELEASE_TAG"
+
+    - name: Pack
+      run: pwsh build/pack-plugin-sdk.ps1 -OutputDir artifacts/packages
+
+    - name: Check the template
+      run: pwsh build/test-plugin-template.ps1
+
+    - name: Check plugin packaging
+      run: pwsh build/test-plugin-packaging.ps1
+
+    - name: Upload packages
+      uses: actions/upload-artifact@v4
+      with:
+        name: packages
+        path: artifacts/packages/*.nupkg
+        retention-days: 30
+        if-no-files-found: error
+
+  # A manual run (workflow_dispatch) is a dry run: the job above, but nothing is pushed. Only a tag push (sdk-v*)
+  # reaches nuget.org, because a pushed version can never be deleted. The push runs in the `nuget` environment, whose
+  # required reviewer approves it, and signs in with nuget.org's Trusted Publishing: GitHub's OIDC token is traded for an
+  # API key that lasts an hour, so no key is stored here. The nuget.org policy names this repository, sdk-release.yml and
+  # the environment `nuget`; the environment holds NUGET_USER, the nuget.org profile name (not the email address).
+  # The packages carry their symbols embedded, so there is no symbol package to push.
+  push:
+    needs: release
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Download packages
+      uses: actions/download-artifact@v4
+      with:
+        name: packages
+        path: artifacts/packages
+
+    # Right before the push: the key it gives lasts an hour, and each OIDC token is traded once.
+    - name: Sign in to nuget.org (Trusted Publishing)
+      id: login
+      uses: NuGet/login@v1
+      with:
+        user: ${{ secrets.NUGET_USER }}
+
+    - name: Push to nuget.org
+      shell: pwsh
+      env:
+        NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+      run: dotnet nuget push artifacts/packages/*.nupkg --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate

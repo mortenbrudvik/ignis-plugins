@@ -1,0 +1,23 @@
+# Ignis.Plugins.Templates
+
+The `dotnet new` template for plugins for Ignis, a launcher for Windows 11. Ignis is on the Microsoft Store.
+
+`dotnet new ignis-plugin` makes a working plugin project: a class that answers what the user types after the
+plugin's keyword, its `plugin.json`, and a project that references `Ignis.Plugins.Sdk` and is published with
+Native AOT. Options: `--id` (the plugin's id) and `--keyword`; by default both are made from the project name.
+
+## Quick start
+
+```powershell
+dotnet new install Ignis.Plugins.Templates
+dotnet new ignis-plugin -n Shout
+cd Shout
+dotnet publish -c Release
+```
+
+Then install `bin\Release\shout-1.0.0.zip` in Ignis (Settings, Plugins, Install plugin) and type `shout hello`.
+Publishing needs the .NET 10 SDK and the C++ build tools ("Desktop development with C++"), which Native AOT uses.
+
+## Documentation
+
+The plugin guide, and where to get Ignis: https://brudvik.com/ignis/plugins

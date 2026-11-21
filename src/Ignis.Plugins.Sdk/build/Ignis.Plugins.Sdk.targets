@@ -1,0 +1,251 @@
+<Project>
+  <!--
+    Makes `dotnet publish` of an Ignis plugin write its installable ZIP. NuGet imports this file, from the package's
+    build folder, into every project that references the Ignis.Plugins.Sdk package. It does anything only for a project
+    with OutputType Exe and a plugin.json in its project folder.
+
+    - IgnisPluginValidate reads plugin.json and checks it against the project (errors IGNISPLUGIN001 to 007). In a
+      `dotnet publish` it runs before anything is compiled, so a broken plugin fails in seconds, not after the AOT
+      compiler has run.
+    - A publish of a project with a plugin.json whose OutputType is not Exe warns (IGNISPLUGIN100): no ZIP is made.
+    - IgnisPluginZip runs after Publish and writes $(IgnisPluginPackageDir)<id>-<version>.zip holding exactly the
+      published run.command exe, plugin.json and the icon plugin.json names (if any), replacing a ZIP of that name.
+
+    IgnisPluginPackageDir is where the ZIP goes: by default $(BaseOutputPath)$(Configuration)\, e.g. bin\Release\.
+    IgnisPluginPackage=false turns both targets off.
+
+    plugin.json is read with System.Text.Json in an inline (RoslynCodeTaskFactory) task, which relies on the MSBuild of the
+    .NET SDK: `dotnet publish` is the supported way to publish a plugin.
+  -->
+  <PropertyGroup>
+    <IgnisPluginPackage Condition="'$(IgnisPluginPackage)' == ''">true</IgnisPluginPackage>
+  </PropertyGroup>
+
+  <UsingTask TaskName="IgnisPluginCheckManifest" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <ManifestPath ParameterType="System.String" Required="true" />
+      <ProjectDirectory ParameterType="System.String" Required="true" />
+      <ProjectFile ParameterType="System.String" Required="true" />
+      <ExeName ParameterType="System.String" Required="true" />
+      <PublishAot ParameterType="System.String" />
+      <Id ParameterType="System.String" Output="true" />
+      <Version ParameterType="System.String" Output="true" />
+      <RunCommand ParameterType="System.String" Output="true" />
+      <IconPath ParameterType="System.String" Output="true" />
+      <IconEntry ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Collections" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Reflection" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Method" Language="cs"><![CDATA[
+public override bool Execute()
+{
+    void Fail(string code, string file, int line, int column, string message) =>
+        Log.LogError(null, code, null, file, line, column, 0, 0, "{0}", message);
+
+    // An inline task is compiled against .NET Standard 2.0, which has no System.Text.Json, so it is reached through
+    // reflection: MSBuild runs on .NET and has it loaded. A JsonElement is held as an object here.
+    var json = Assembly.Load(new AssemblyName("System.Text.Json"));
+    var documentType = json.GetType("System.Text.Json.JsonDocument", true);
+    var optionsType = json.GetType("System.Text.Json.JsonDocumentOptions", true);
+
+    string Kind(object element) => element?.GetType().GetProperty("ValueKind").GetValue(element).ToString();
+
+    // The same leniency as Ignis when it reads plugin.json: comments, trailing commas, any case in the names.
+    object Find(object element, string name)
+    {
+        if (Kind(element) != "Object") return null;
+        foreach (var property in (IEnumerable)element.GetType().GetMethod("EnumerateObject", Type.EmptyTypes).Invoke(element, null))
+        {
+            var propertyType = property.GetType();
+            if (string.Equals((string)propertyType.GetProperty("Name").GetValue(property), name, StringComparison.OrdinalIgnoreCase))
+            {
+                return propertyType.GetProperty("Value").GetValue(property);
+            }
+        }
+        return null;
+    }
+
+    string Text(object element)
+    {
+        if (Kind(element) != "String") return null;
+        var text = (string)element.GetType().GetMethod("GetString", Type.EmptyTypes).Invoke(element, null);
+        return string.IsNullOrWhiteSpace(text) ? null : text;
+    }
+
+    var options = Activator.CreateInstance(optionsType);
+    optionsType.GetProperty("CommentHandling").SetValue(options, Enum.Parse(json.GetType("System.Text.Json.JsonCommentHandling", true), "Skip"));
+    optionsType.GetProperty("AllowTrailingCommas").SetValue(options, true);
+
+    IDisposable document;
+    try
+    {
+        document = (IDisposable)documentType.GetMethod("Parse", new[] { typeof(string), optionsType })
+            .Invoke(null, new[] { File.ReadAllText(ManifestPath), options });
+    }
+    catch (TargetInvocationException e) when (json.GetType("System.Text.Json.JsonException", true).IsInstanceOfType(e.InnerException))
+    {
+        var error = e.InnerException;
+        var line = (long?)error.GetType().GetProperty("LineNumber").GetValue(error);
+        var column = (long?)error.GetType().GetProperty("BytePositionInLine").GetValue(error);
+        Fail("IGNISPLUGIN001", ManifestPath, (int)(line ?? 0) + 1, (int)(column ?? 0) + 1, "plugin.json is not valid JSON: " + error.Message);
+        return false;
+    }
+
+    using (document)
+    {
+        var root = documentType.GetProperty("RootElement").GetValue(document);
+        Id = Text(Find(root, "id"));
+        Version = Text(Find(root, "version"));
+        RunCommand = Text(Find(Find(root, "run"), "command"));
+        var hasProtocolVersion = Kind(Find(root, "protocolVersion")) == "Number";
+        var icon = Text(Find(root, "icon"));
+
+        if (Id == null) Fail("IGNISPLUGIN002", ManifestPath, 0, 0, "plugin.json needs \"id\".");
+        if (Version == null) Fail("IGNISPLUGIN002", ManifestPath, 0, 0, "plugin.json needs \"version\".");
+        if (!hasProtocolVersion) Fail("IGNISPLUGIN002", ManifestPath, 0, 0, "plugin.json needs \"protocolVersion\".");
+        if (RunCommand == null) Fail("IGNISPLUGIN002", ManifestPath, 0, 0, "plugin.json needs \"run.command\".");
+
+        // The same rule Ignis applies when it installs a plugin: the id names the plugin's folders.
+        if (Id != null && !Regex.IsMatch(Id, "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"))
+        {
+            Fail("IGNISPLUGIN006", ManifestPath, 0, 0,
+                "plugin.json's id \"" + Id + "\" is not one Ignis accepts: a letter or digit first, then letters, digits, '.', '_' or '-', at most 128 characters.");
+        }
+
+        // The id and version name the ZIP: <id>-<version>.zip.
+        if (Version != null && (Version.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0
+            || Version.IndexOfAny(new[] { '/', '\\', ':' }) >= 0))
+        {
+            Fail("IGNISPLUGIN007", ManifestPath, 0, 0, "plugin.json's version \"" + Version + "\" can't be used in a file name.");
+        }
+
+        if (RunCommand != null && !string.Equals(RunCommand, ExeName, StringComparison.OrdinalIgnoreCase))
+        {
+            Fail("IGNISPLUGIN003", ManifestPath, 0, 0,
+                "run.command \"" + RunCommand + "\" is not the exe this project publishes (\"" + ExeName + "\").");
+        }
+
+        if (!string.Equals(PublishAot, "true", StringComparison.OrdinalIgnoreCase))
+        {
+            Fail("IGNISPLUGIN004", ProjectFile, 0, 0, "An Ignis plugin is published with Native AOT: set PublishAot to true.");
+        }
+
+        if (icon != null)
+        {
+            // The icon goes into the ZIP at the path plugin.json names, so it must be a file inside the project folder.
+            var folder = Path.GetFullPath(ProjectDirectory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            string full = null;
+            try { full = Path.GetFullPath(Path.Combine(folder, icon)); }
+            catch (Exception e) when (e is ArgumentException || e is NotSupportedException || e is PathTooLongException) { }
+
+            if (full == null || !full.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+                || !File.Exists(full))
+            {
+                Fail("IGNISPLUGIN005", ManifestPath, 0, 0,
+                    "plugin.json names the icon \"" + icon + "\", which is not in the project folder.");
+            }
+            else
+            {
+                IconPath = full;
+                IconEntry = full.Substring(folder.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
+            }
+        }
+    }
+    return !Log.HasLoggedErrors;
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <UsingTask TaskName="IgnisPluginWriteZip" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Destination ParameterType="System.String" Required="true" />
+      <ExePath ParameterType="System.String" Required="true" />
+      <ExeEntry ParameterType="System.String" Required="true" />
+      <ManifestPath ParameterType="System.String" Required="true" />
+      <IconPath ParameterType="System.String" />
+      <IconEntry ParameterType="System.String" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.IO.Compression" />
+      <Code Type="Method" Language="cs"><![CDATA[
+public override bool Execute()
+{
+    var files = new List<KeyValuePair<string, string>>
+    {
+        new KeyValuePair<string, string>(ExePath, ExeEntry),
+        new KeyValuePair<string, string>(ManifestPath, "plugin.json"),
+    };
+    if (!string.IsNullOrEmpty(IconPath)) files.Add(new KeyValuePair<string, string>(IconPath, IconEntry));
+
+    foreach (var file in files)
+    {
+        if (!File.Exists(file.Key)) Log.LogError("{0} is not there to put in the plugin ZIP.", file.Key);
+    }
+    if (Log.HasLoggedErrors) return false;
+
+    // Written next to the destination first, so a failed write never leaves half a ZIP under the real name.
+    Directory.CreateDirectory(Path.GetDirectoryName(Destination));
+    var partial = Destination + ".partial";
+    if (File.Exists(partial)) File.Delete(partial);
+    using (var zip = ZipFile.Open(partial, ZipArchiveMode.Create))
+    {
+        foreach (var file in files) zip.CreateEntryFromFile(file.Key, file.Value, CompressionLevel.Optimal);
+    }
+    if (File.Exists(Destination)) File.Delete(Destination);
+    File.Move(partial, Destination);
+
+    Log.LogMessage(MessageImportance.High, "Ignis plugin package: {0}", Destination);
+    return !Log.HasLoggedErrors;
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- In a `dotnet publish`, check plugin.json before anything is built. -->
+  <Target Name="_IgnisPluginValidateBeforeBuild" BeforeTargets="BeforeBuild" DependsOnTargets="IgnisPluginValidate"
+          Condition="'$(_IsPublishing)' == 'true'" />
+
+  <Target Name="IgnisPluginValidate"
+          Condition="'$(IgnisPluginPackage)' != 'false' and '$(OutputType)' == 'Exe' and Exists('$(MSBuildProjectDirectory)\plugin.json')">
+    <IgnisPluginCheckManifest ManifestPath="$(MSBuildProjectDirectory)\plugin.json"
+                              ProjectDirectory="$(MSBuildProjectDirectory)"
+                              ProjectFile="$(MSBuildProjectFullPath)"
+                              ExeName="$(AssemblyName).exe"
+                              PublishAot="$(PublishAot)">
+      <Output TaskParameter="Id" PropertyName="_IgnisPluginId" />
+      <Output TaskParameter="Version" PropertyName="_IgnisPluginVersion" />
+      <Output TaskParameter="RunCommand" PropertyName="_IgnisPluginRunCommand" />
+      <Output TaskParameter="IconPath" PropertyName="_IgnisPluginIconPath" />
+      <Output TaskParameter="IconEntry" PropertyName="_IgnisPluginIconEntry" />
+    </IgnisPluginCheckManifest>
+  </Target>
+
+  <!-- A plugin.json in a project that publishes no console exe: say why no ZIP comes out. -->
+  <Target Name="_IgnisPluginWarnNotExe" BeforeTargets="BeforeBuild"
+          Condition="'$(_IsPublishing)' == 'true' and '$(IgnisPluginPackage)' != 'false' and '$(OutputType)' != 'Exe' and Exists('$(MSBuildProjectDirectory)\plugin.json')">
+    <Warning Code="IGNISPLUGIN100" File="$(MSBuildProjectFullPath)"
+             Text="plugin.json is here, but this project's OutputType is &quot;$(OutputType)&quot;, so no plugin ZIP is made; an Ignis plugin is a console exe (OutputType Exe)." />
+  </Target>
+
+  <Target Name="IgnisPluginZip" AfterTargets="Publish" DependsOnTargets="IgnisPluginValidate"
+          Condition="'$(IgnisPluginPackage)' != 'false' and '$(OutputType)' == 'Exe' and Exists('$(MSBuildProjectDirectory)\plugin.json')">
+    <PropertyGroup>
+      <IgnisPluginPackageDir Condition="'$(IgnisPluginPackageDir)' == ''">$(BaseOutputPath)$(Configuration)\</IgnisPluginPackageDir>
+      <_IgnisPluginZipPath>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IgnisPluginPackageDir)'))$(_IgnisPluginId)-$(_IgnisPluginVersion).zip</_IgnisPluginZipPath>
+      <_IgnisPluginExePath>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(PublishDir)', '$(_IgnisPluginRunCommand)'))</_IgnisPluginExePath>
+    </PropertyGroup>
+    <IgnisPluginWriteZip Destination="$(_IgnisPluginZipPath)"
+                         ExePath="$(_IgnisPluginExePath)"
+                         ExeEntry="$(_IgnisPluginRunCommand)"
+                         ManifestPath="$(MSBuildProjectDirectory)\plugin.json"
+                         IconPath="$(_IgnisPluginIconPath)"
+                         IconEntry="$(_IgnisPluginIconEntry)" />
+  </Target>
+</Project>

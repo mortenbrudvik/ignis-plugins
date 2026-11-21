@@ -1,0 +1,224 @@
+#nullable enable
+Ignis.Plugins.Sdk.ActionConfirmation
+Ignis.Plugins.Sdk.ActionConfirmation.<Clone>$() -> Ignis.Plugins.Sdk.ActionConfirmation!
+Ignis.Plugins.Sdk.ActionConfirmation.ActionConfirmation(string! Title, string! Message, string? Button = null) -> void
+Ignis.Plugins.Sdk.ActionConfirmation.Button.get -> string?
+Ignis.Plugins.Sdk.ActionConfirmation.Button.init -> void
+Ignis.Plugins.Sdk.ActionConfirmation.Deconstruct(out string! Title, out string! Message, out string? Button) -> void
+Ignis.Plugins.Sdk.ActionConfirmation.Equals(Ignis.Plugins.Sdk.ActionConfirmation? other) -> bool
+Ignis.Plugins.Sdk.ActionConfirmation.Message.get -> string!
+Ignis.Plugins.Sdk.ActionConfirmation.Message.init -> void
+Ignis.Plugins.Sdk.ActionConfirmation.Title.get -> string!
+Ignis.Plugins.Sdk.ActionConfirmation.Title.init -> void
+Ignis.Plugins.Sdk.ActionOutcome
+Ignis.Plugins.Sdk.ActionOutcome.<Clone>$() -> Ignis.Plugins.Sdk.ActionOutcome!
+Ignis.Plugins.Sdk.ActionOutcome.ActionOutcome(bool KeepOpen, string? SetQuery = null) -> void
+Ignis.Plugins.Sdk.ActionOutcome.Deconstruct(out bool KeepOpen, out string? SetQuery) -> void
+Ignis.Plugins.Sdk.ActionOutcome.Equals(Ignis.Plugins.Sdk.ActionOutcome? other) -> bool
+Ignis.Plugins.Sdk.ActionOutcome.KeepOpen.get -> bool
+Ignis.Plugins.Sdk.ActionOutcome.KeepOpen.init -> void
+Ignis.Plugins.Sdk.ActionOutcome.SetQuery.get -> string?
+Ignis.Plugins.Sdk.ActionOutcome.SetQuery.init -> void
+Ignis.Plugins.Sdk.IActionHandler
+Ignis.Plugins.Sdk.IActionHandler.InvokeAsync(Ignis.Plugins.Sdk.PluginActionRequest! request, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Ignis.Plugins.Sdk.ActionOutcome!>!
+Ignis.Plugins.Sdk.IFallbackHandler
+Ignis.Plugins.Sdk.IFallbackHandler.FallbackAsync(Ignis.Plugins.Sdk.PluginQuery! query, System.Threading.CancellationToken ct) -> System.Collections.Generic.IAsyncEnumerable<Ignis.Plugins.Sdk.PluginResult!>!
+Ignis.Plugins.Sdk.IItemSource
+Ignis.Plugins.Sdk.IItemSource.LoadAsync(Ignis.Plugins.Sdk.ItemLoadRequest! request, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task<Ignis.Plugins.Sdk.ItemLoad!>!
+Ignis.Plugins.Sdk.IPluginLogger
+Ignis.Plugins.Sdk.IPluginLogger.Debug(string! message) -> void
+Ignis.Plugins.Sdk.IPluginLogger.Error(string! message, System.Exception? exception = null) -> void
+Ignis.Plugins.Sdk.IPluginLogger.Info(string! message) -> void
+Ignis.Plugins.Sdk.IPluginLogger.Warn(string! message, System.Exception? exception = null) -> void
+Ignis.Plugins.Sdk.IPluginStartup
+Ignis.Plugins.Sdk.IPluginStartup.StartAsync(Ignis.Plugins.Sdk.PluginContext! context, System.Threading.CancellationToken ct) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.IQueryHandler
+Ignis.Plugins.Sdk.IQueryHandler.QueryAsync(Ignis.Plugins.Sdk.PluginQuery! query, System.Threading.CancellationToken ct) -> System.Collections.Generic.IAsyncEnumerable<Ignis.Plugins.Sdk.PluginResult!>!
+Ignis.Plugins.Sdk.ItemLoad
+Ignis.Plugins.Sdk.ItemLoad.<Clone>$() -> Ignis.Plugins.Sdk.ItemLoad!
+Ignis.Plugins.Sdk.ItemLoad.Deconstruct(out Ignis.Plugins.Sdk.ItemLoadMode Mode, out System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Sdk.PluginItem!>! Items, out string? SyncToken) -> void
+Ignis.Plugins.Sdk.ItemLoad.Equals(Ignis.Plugins.Sdk.ItemLoad? other) -> bool
+Ignis.Plugins.Sdk.ItemLoad.ItemLoad(Ignis.Plugins.Sdk.ItemLoadMode Mode, System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Sdk.PluginItem!>! Items, string? SyncToken = null) -> void
+Ignis.Plugins.Sdk.ItemLoad.Items.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Sdk.PluginItem!>!
+Ignis.Plugins.Sdk.ItemLoad.Items.init -> void
+Ignis.Plugins.Sdk.ItemLoad.Mode.get -> Ignis.Plugins.Sdk.ItemLoadMode
+Ignis.Plugins.Sdk.ItemLoad.Mode.init -> void
+Ignis.Plugins.Sdk.ItemLoad.SyncToken.get -> string?
+Ignis.Plugins.Sdk.ItemLoad.SyncToken.init -> void
+Ignis.Plugins.Sdk.ItemLoadMode
+Ignis.Plugins.Sdk.ItemLoadMode.Delta = 1 -> Ignis.Plugins.Sdk.ItemLoadMode
+Ignis.Plugins.Sdk.ItemLoadMode.Reset = 0 -> Ignis.Plugins.Sdk.ItemLoadMode
+Ignis.Plugins.Sdk.ItemLoadRequest
+Ignis.Plugins.Sdk.ItemLoadRequest.<Clone>$() -> Ignis.Plugins.Sdk.ItemLoadRequest!
+Ignis.Plugins.Sdk.ItemLoadRequest.Deconstruct(out string? SyncToken) -> void
+Ignis.Plugins.Sdk.ItemLoadRequest.Equals(Ignis.Plugins.Sdk.ItemLoadRequest? other) -> bool
+Ignis.Plugins.Sdk.ItemLoadRequest.ItemLoadRequest(string? SyncToken) -> void
+Ignis.Plugins.Sdk.ItemLoadRequest.SyncToken.get -> string?
+Ignis.Plugins.Sdk.ItemLoadRequest.SyncToken.init -> void
+Ignis.Plugins.Sdk.PluginAction
+Ignis.Plugins.Sdk.PluginAction.<Clone>$() -> Ignis.Plugins.Sdk.PluginAction!
+Ignis.Plugins.Sdk.PluginAction.Confirm.get -> Ignis.Plugins.Sdk.ActionConfirmation?
+Ignis.Plugins.Sdk.PluginAction.Confirm.init -> void
+Ignis.Plugins.Sdk.PluginAction.Equals(Ignis.Plugins.Sdk.PluginAction? other) -> bool
+Ignis.Plugins.Sdk.PluginAction.HideAtOnce.get -> bool
+Ignis.Plugins.Sdk.PluginAction.HideAtOnce.init -> void
+Ignis.Plugins.Sdk.PluginAction.IsDefault.get -> bool
+Ignis.Plugins.Sdk.PluginAction.IsDefault.init -> void
+Ignis.Plugins.Sdk.PluginAction.KeepOpen.get -> bool
+Ignis.Plugins.Sdk.PluginAction.KeepOpen.init -> void
+Ignis.Plugins.Sdk.PluginAction.Shortcut.get -> string?
+Ignis.Plugins.Sdk.PluginAction.Shortcut.init -> void
+Ignis.Plugins.Sdk.PluginActionRequest
+Ignis.Plugins.Sdk.PluginActionRequest.<Clone>$() -> Ignis.Plugins.Sdk.PluginActionRequest!
+Ignis.Plugins.Sdk.PluginActionRequest.ActionId.get -> string!
+Ignis.Plugins.Sdk.PluginActionRequest.ActionId.init -> void
+Ignis.Plugins.Sdk.PluginActionRequest.Deconstruct(out string? ResultId, out string! ActionId) -> void
+Ignis.Plugins.Sdk.PluginActionRequest.Equals(Ignis.Plugins.Sdk.PluginActionRequest? other) -> bool
+Ignis.Plugins.Sdk.PluginActionRequest.PluginActionRequest(string? ResultId, string! ActionId) -> void
+Ignis.Plugins.Sdk.PluginActionRequest.ResultId.get -> string?
+Ignis.Plugins.Sdk.PluginActionRequest.ResultId.init -> void
+Ignis.Plugins.Sdk.PluginContext
+Ignis.Plugins.Sdk.PluginContext.Culture.get -> string!
+Ignis.Plugins.Sdk.PluginContext.DataDirectory.get -> string!
+Ignis.Plugins.Sdk.PluginContext.Host.get -> Ignis.Plugins.Sdk.PluginHostServices!
+Ignis.Plugins.Sdk.PluginContext.IgnisVersion.get -> string!
+Ignis.Plugins.Sdk.PluginContext.Items.get -> Ignis.Plugins.Sdk.PluginItems!
+Ignis.Plugins.Sdk.PluginContext.Logger.get -> Ignis.Plugins.Sdk.IPluginLogger!
+Ignis.Plugins.Sdk.PluginContext.Secrets.get -> Ignis.Plugins.Sdk.PluginSecrets!
+Ignis.Plugins.Sdk.PluginContext.Settings.get -> Ignis.Plugins.Sdk.PluginSettings!
+Ignis.Plugins.Sdk.PluginContext.Theme.get -> string!
+Ignis.Plugins.Sdk.PluginHost
+Ignis.Plugins.Sdk.PluginHostException
+Ignis.Plugins.Sdk.PluginHostException.Code.get -> int
+Ignis.Plugins.Sdk.PluginHostException.PluginHostException(int code, string! message) -> void
+Ignis.Plugins.Sdk.PluginHostServices
+Ignis.Plugins.Sdk.PluginHostServices.AllowForegroundAsync(System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginHostServices.GetClipboardTextAsync(System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string?>!
+Ignis.Plugins.Sdk.PluginHostServices.LaunchAsync(string! command, System.Collections.Generic.IReadOnlyList<string!>? args = null, string? workingDirectory = null, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginHostServices.NotifyAsync(string! title, string! message, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginHostServices.OpenAsync(string! target, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginHostServices.PasteAsync(string! text, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginHostServices.SetClipboardTextAsync(string! text, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginHostServices.SetQueryAsync(string! text, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginItem
+Ignis.Plugins.Sdk.PluginItem.<Clone>$() -> Ignis.Plugins.Sdk.PluginItem!
+Ignis.Plugins.Sdk.PluginItem.Actions.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Sdk.PluginAction!>!
+Ignis.Plugins.Sdk.PluginItem.Actions.init -> void
+Ignis.Plugins.Sdk.PluginItem.Deconstruct(out string! Id, out string! Title) -> void
+Ignis.Plugins.Sdk.PluginItem.Equals(Ignis.Plugins.Sdk.PluginItem? other) -> bool
+Ignis.Plugins.Sdk.PluginItem.IconPath.get -> string?
+Ignis.Plugins.Sdk.PluginItem.IconPath.init -> void
+Ignis.Plugins.Sdk.PluginItem.Id.get -> string!
+Ignis.Plugins.Sdk.PluginItem.Id.init -> void
+Ignis.Plugins.Sdk.PluginItem.Keywords.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Ignis.Plugins.Sdk.PluginItem.Keywords.init -> void
+Ignis.Plugins.Sdk.PluginItem.PluginItem(string! Id, string! Title) -> void
+Ignis.Plugins.Sdk.PluginItem.Score.get -> int?
+Ignis.Plugins.Sdk.PluginItem.Score.init -> void
+Ignis.Plugins.Sdk.PluginItem.Subtitle.get -> string?
+Ignis.Plugins.Sdk.PluginItem.Subtitle.init -> void
+Ignis.Plugins.Sdk.PluginItem.Title.get -> string!
+Ignis.Plugins.Sdk.PluginItem.Title.init -> void
+Ignis.Plugins.Sdk.PluginItems
+Ignis.Plugins.Sdk.PluginItems.NotifyDataChangedAsync(System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginItems.RemoveAsync(System.Collections.Generic.IReadOnlyList<string!>! ids, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginItems.UpsertAsync(System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Sdk.PluginItem!>! items, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginQuery
+Ignis.Plugins.Sdk.PluginQuery.<Clone>$() -> Ignis.Plugins.Sdk.PluginQuery!
+Ignis.Plugins.Sdk.PluginQuery.Deconstruct(out string! Text, out string? Keyword, out string! Reason) -> void
+Ignis.Plugins.Sdk.PluginQuery.Equals(Ignis.Plugins.Sdk.PluginQuery? other) -> bool
+Ignis.Plugins.Sdk.PluginQuery.Keyword.get -> string?
+Ignis.Plugins.Sdk.PluginQuery.Keyword.init -> void
+Ignis.Plugins.Sdk.PluginQuery.PluginQuery(string! Text, string? Keyword, string! Reason) -> void
+Ignis.Plugins.Sdk.PluginQuery.Reason.get -> string!
+Ignis.Plugins.Sdk.PluginQuery.Reason.init -> void
+Ignis.Plugins.Sdk.PluginQuery.Text.get -> string!
+Ignis.Plugins.Sdk.PluginQuery.Text.init -> void
+Ignis.Plugins.Sdk.PluginResult
+Ignis.Plugins.Sdk.PluginResult.<Clone>$() -> Ignis.Plugins.Sdk.PluginResult!
+Ignis.Plugins.Sdk.PluginResult.Actions.get -> System.Collections.Generic.IReadOnlyList<Ignis.Plugins.Sdk.PluginAction!>!
+Ignis.Plugins.Sdk.PluginResult.Actions.init -> void
+Ignis.Plugins.Sdk.PluginResult.Autocomplete.get -> string?
+Ignis.Plugins.Sdk.PluginResult.Autocomplete.init -> void
+Ignis.Plugins.Sdk.PluginResult.Deconstruct(out string! Id, out string! Title) -> void
+Ignis.Plugins.Sdk.PluginResult.Equals(Ignis.Plugins.Sdk.PluginResult? other) -> bool
+Ignis.Plugins.Sdk.PluginResult.IconPath.get -> string?
+Ignis.Plugins.Sdk.PluginResult.IconPath.init -> void
+Ignis.Plugins.Sdk.PluginResult.Id.get -> string!
+Ignis.Plugins.Sdk.PluginResult.Id.init -> void
+Ignis.Plugins.Sdk.PluginResult.PluginResult(string! Id, string! Title) -> void
+Ignis.Plugins.Sdk.PluginResult.PreviewImagePath.get -> string?
+Ignis.Plugins.Sdk.PluginResult.PreviewImagePath.init -> void
+Ignis.Plugins.Sdk.PluginResult.PreviewMarkdown.get -> string?
+Ignis.Plugins.Sdk.PluginResult.PreviewMarkdown.init -> void
+Ignis.Plugins.Sdk.PluginResult.PreviewText.get -> string?
+Ignis.Plugins.Sdk.PluginResult.PreviewText.init -> void
+Ignis.Plugins.Sdk.PluginResult.Score.get -> int?
+Ignis.Plugins.Sdk.PluginResult.Score.init -> void
+Ignis.Plugins.Sdk.PluginResult.Subtitle.get -> string?
+Ignis.Plugins.Sdk.PluginResult.Subtitle.init -> void
+Ignis.Plugins.Sdk.PluginResult.Title.get -> string!
+Ignis.Plugins.Sdk.PluginResult.Title.init -> void
+Ignis.Plugins.Sdk.PluginSecrets
+Ignis.Plugins.Sdk.PluginSecrets.Get(string! key) -> string?
+Ignis.Plugins.Sdk.PluginSecrets.SetAsync(string! key, string? value, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Ignis.Plugins.Sdk.PluginSettings
+Ignis.Plugins.Sdk.PluginSettings.Changed -> System.Action?
+Ignis.Plugins.Sdk.PluginSettings.GetBool(string! key) -> bool?
+Ignis.Plugins.Sdk.PluginSettings.GetNumber(string! key) -> double?
+Ignis.Plugins.Sdk.PluginSettings.GetString(string! key) -> string?
+Ignis.Plugins.Sdk.PluginSettings.Values.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>!
+override Ignis.Plugins.Sdk.ActionConfirmation.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.ActionConfirmation.GetHashCode() -> int
+override Ignis.Plugins.Sdk.ActionConfirmation.ToString() -> string!
+override Ignis.Plugins.Sdk.ActionOutcome.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.ActionOutcome.GetHashCode() -> int
+override Ignis.Plugins.Sdk.ActionOutcome.ToString() -> string!
+override Ignis.Plugins.Sdk.ItemLoad.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.ItemLoad.GetHashCode() -> int
+override Ignis.Plugins.Sdk.ItemLoad.ToString() -> string!
+override Ignis.Plugins.Sdk.ItemLoadRequest.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.ItemLoadRequest.GetHashCode() -> int
+override Ignis.Plugins.Sdk.ItemLoadRequest.ToString() -> string!
+override Ignis.Plugins.Sdk.PluginAction.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.PluginAction.GetHashCode() -> int
+override Ignis.Plugins.Sdk.PluginAction.ToString() -> string!
+override Ignis.Plugins.Sdk.PluginActionRequest.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.PluginActionRequest.GetHashCode() -> int
+override Ignis.Plugins.Sdk.PluginActionRequest.ToString() -> string!
+override Ignis.Plugins.Sdk.PluginItem.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.PluginItem.GetHashCode() -> int
+override Ignis.Plugins.Sdk.PluginItem.ToString() -> string!
+override Ignis.Plugins.Sdk.PluginQuery.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.PluginQuery.GetHashCode() -> int
+override Ignis.Plugins.Sdk.PluginQuery.ToString() -> string!
+override Ignis.Plugins.Sdk.PluginResult.Equals(object? obj) -> bool
+override Ignis.Plugins.Sdk.PluginResult.GetHashCode() -> int
+override Ignis.Plugins.Sdk.PluginResult.ToString() -> string!
+static Ignis.Plugins.Sdk.ActionConfirmation.operator !=(Ignis.Plugins.Sdk.ActionConfirmation? left, Ignis.Plugins.Sdk.ActionConfirmation? right) -> bool
+static Ignis.Plugins.Sdk.ActionConfirmation.operator ==(Ignis.Plugins.Sdk.ActionConfirmation? left, Ignis.Plugins.Sdk.ActionConfirmation? right) -> bool
+static Ignis.Plugins.Sdk.ActionOutcome.Hide.get -> Ignis.Plugins.Sdk.ActionOutcome!
+static Ignis.Plugins.Sdk.ActionOutcome.KeepWindowOpen.get -> Ignis.Plugins.Sdk.ActionOutcome!
+static Ignis.Plugins.Sdk.ActionOutcome.operator !=(Ignis.Plugins.Sdk.ActionOutcome? left, Ignis.Plugins.Sdk.ActionOutcome? right) -> bool
+static Ignis.Plugins.Sdk.ActionOutcome.operator ==(Ignis.Plugins.Sdk.ActionOutcome? left, Ignis.Plugins.Sdk.ActionOutcome? right) -> bool
+static Ignis.Plugins.Sdk.ItemLoad.operator !=(Ignis.Plugins.Sdk.ItemLoad? left, Ignis.Plugins.Sdk.ItemLoad? right) -> bool
+static Ignis.Plugins.Sdk.ItemLoad.operator ==(Ignis.Plugins.Sdk.ItemLoad? left, Ignis.Plugins.Sdk.ItemLoad? right) -> bool
+static Ignis.Plugins.Sdk.ItemLoadRequest.operator !=(Ignis.Plugins.Sdk.ItemLoadRequest? left, Ignis.Plugins.Sdk.ItemLoadRequest? right) -> bool
+static Ignis.Plugins.Sdk.ItemLoadRequest.operator ==(Ignis.Plugins.Sdk.ItemLoadRequest? left, Ignis.Plugins.Sdk.ItemLoadRequest? right) -> bool
+static Ignis.Plugins.Sdk.PluginAction.Copy(string! text, string! title = "Copy") -> Ignis.Plugins.Sdk.PluginAction!
+static Ignis.Plugins.Sdk.PluginAction.Custom(string! id, string! title) -> Ignis.Plugins.Sdk.PluginAction!
+static Ignis.Plugins.Sdk.PluginAction.Launch(string! command, System.Collections.Generic.IReadOnlyList<string!>? args = null, string! title = "Launch", string? workingDirectory = null) -> Ignis.Plugins.Sdk.PluginAction!
+static Ignis.Plugins.Sdk.PluginAction.Open(string! target, string! title = "Open") -> Ignis.Plugins.Sdk.PluginAction!
+static Ignis.Plugins.Sdk.PluginAction.SetQuery(string! text, string! title) -> Ignis.Plugins.Sdk.PluginAction!
+static Ignis.Plugins.Sdk.PluginAction.operator !=(Ignis.Plugins.Sdk.PluginAction? left, Ignis.Plugins.Sdk.PluginAction? right) -> bool
+static Ignis.Plugins.Sdk.PluginAction.operator ==(Ignis.Plugins.Sdk.PluginAction? left, Ignis.Plugins.Sdk.PluginAction? right) -> bool
+static Ignis.Plugins.Sdk.PluginActionRequest.operator !=(Ignis.Plugins.Sdk.PluginActionRequest? left, Ignis.Plugins.Sdk.PluginActionRequest? right) -> bool
+static Ignis.Plugins.Sdk.PluginActionRequest.operator ==(Ignis.Plugins.Sdk.PluginActionRequest? left, Ignis.Plugins.Sdk.PluginActionRequest? right) -> bool
+static Ignis.Plugins.Sdk.PluginHost.RunAsync(object! plugin, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static Ignis.Plugins.Sdk.PluginHost.RunOverStreamsAsync(object! plugin, System.IO.Stream! input, System.IO.Stream! output, System.Threading.CancellationToken ct = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static Ignis.Plugins.Sdk.PluginItem.operator !=(Ignis.Plugins.Sdk.PluginItem? left, Ignis.Plugins.Sdk.PluginItem? right) -> bool
+static Ignis.Plugins.Sdk.PluginItem.operator ==(Ignis.Plugins.Sdk.PluginItem? left, Ignis.Plugins.Sdk.PluginItem? right) -> bool
+static Ignis.Plugins.Sdk.PluginQuery.operator !=(Ignis.Plugins.Sdk.PluginQuery? left, Ignis.Plugins.Sdk.PluginQuery? right) -> bool
+static Ignis.Plugins.Sdk.PluginQuery.operator ==(Ignis.Plugins.Sdk.PluginQuery? left, Ignis.Plugins.Sdk.PluginQuery? right) -> bool
+static Ignis.Plugins.Sdk.PluginResult.operator !=(Ignis.Plugins.Sdk.PluginResult? left, Ignis.Plugins.Sdk.PluginResult? right) -> bool
+static Ignis.Plugins.Sdk.PluginResult.operator ==(Ignis.Plugins.Sdk.PluginResult? left, Ignis.Plugins.Sdk.PluginResult? right) -> bool
