@@ -196,14 +196,19 @@ What the SDK does for you:
   `PluginContext` has `Logger`, `DataDirectory`, `IgnisVersion`, `Culture`, `Theme`, `Items`,
   `Settings`, `Secrets` and `Host`. A plugin without `IPluginStartup` gets no context, so it has no
   settings, secrets or host services.
+- Ignis keeps its files in **Ignis's data folder**, written `<data folder>` below. With the installer build
+  it is `%LOCALAPPDATA%\Ignis`. With the Microsoft Store build it is
+  `%LOCALAPPDATA%\Packages\MortenBrudvik.Ignis_x7deb10xce5bj\LocalCache\Local\Ignis`: Windows keeps the
+  folders a Store app creates in the app's own package folder. (If `%LOCALAPPDATA%\Ignis` already exists,
+  because the installer build was used on that Windows account before, the Store build uses it too.)
 - `DataDirectory` is a folder of the plugin's own, for files it keeps:
-  `%LOCALAPPDATA%\Ignis\PluginData\<id>\`. Don't write into the plugin's own folder: an update
+  `<data folder>\PluginData\<id>\`. Don't write into the plugin's own folder: an update
   replaces it.
 - If the class implements `IAsyncDisposable` (or `IDisposable`), it is disposed when Ignis shuts the
   plugin down, or when Ignis goes away.
 - Log with `context.Logger` (`IPluginLogger`: `Debug`, `Info`, `Warn`, `Error`; `Warn` and `Error` also
   take an exception). It is the SDK's own interface, with no logging library behind it. The lines go to
-  the plugin's log, `%LOCALAPPDATA%\Ignis\Logs\Plugins\<id>.log`, with what the plugin writes to stderr.
+  the plugin's log, `<data folder>\Logs\Plugins\<id>.log`, with what the plugin writes to stderr.
   `logLevel` in `plugin.json` sets the lowest level that is kept.
 
 ## Results and actions
@@ -676,7 +681,7 @@ An API key or token belongs in a secret, never in a plain setting or in the plug
   secrets together (keys and values) are at most 512 K characters (524,288). Past a limit `SetAsync` is refused
   (`InvalidParams`) with a plain message.
 - Ignis encrypts the secrets of each plugin for the current Windows user (DPAPI), in
-  `%LOCALAPPDATA%\Ignis\Secrets\<id>.secrets`. They are never written to Ignis's settings or to any log,
+  `<data folder>\Secrets\<id>.secrets`. They are never written to Ignis's settings or to any log,
   and they don't move to another Windows account or machine. A file Ignis can't decrypt counts as empty and
   is logged.
 - Uninstalling a plugin removes its settings values and its secrets. Updating it keeps them. So a plugin that
@@ -942,7 +947,7 @@ reads the package first and refuses one it can't use, with the reason: not a rea
 or a permission it doesn't know), a `run.command` that is not in the package, or the id of a plugin that
 comes with Ignis. Then it asks: the plugin's name and version (or "from X to Y" for an update), that the
 author is only what the package claims, and that a plugin runs with your permissions. On Yes it stops the
-plugin if a copy is running, unpacks the package to `%LOCALAPPDATA%\Ignis\Plugins\<id>\`, and finds all
+plugin if a copy is running, unpacks the package to `<data folder>\Plugins\<id>\`, and finds all
 the plugins again, so the plugin can be used at once. Installing a version over an older one is an update,
 and a failed install leaves the old copy in place.
 
@@ -957,12 +962,12 @@ what it may do, its settings, and **View log**, which opens the plugin's log (or
 no log yet). An item source has **Refresh now**, which loads its items again at once.
 
 **Try it.** Open Ignis and type the keyword and some text (`shout hello`). The plugin's log is
-`%LOCALAPPDATA%\Ignis\Logs\Plugins\<id>.log`: it holds what the plugin writes to stderr and its `Logger`
+`<data folder>\Logs\Plugins\<id>.log`: it holds what the plugin writes to stderr and its `Logger`
 lines, the loading of its items, and anything Ignis refused it. If the plugin crashes, its exit code and
-the last lines of its stderr are in Ignis's main log, `%LOCALAPPDATA%\Ignis\Logs\Ignis.log`.
+the last lines of its stderr are in Ignis's main log, `<data folder>\Logs\Ignis.log`.
 
 During development, copying the published exe and `plugin.json` straight to
-`%LOCALAPPDATA%\Ignis\Plugins\<id>\` and restarting Ignis works too.
+`<data folder>\Plugins\<id>\` and restarting Ignis works too.
 
 ## How a plugin talks to Ignis
 
@@ -1007,7 +1012,7 @@ starts with `@`, `#` or `!`, or what is wrong in `plugin.json` (an `items` secti
 `global`, a `refresh` under one minute).
 
 **Nothing happens when I type the keyword.** Check that the plugin is on in Settings, and read
-`%LOCALAPPDATA%\Ignis\Logs\Plugins\<id>.log` and `Ignis.log` beside it (the card's **View log** opens the
+`<data folder>\Logs\Plugins\<id>.log` and `Ignis.log` beside it (the card's **View log** opens the
 first). A plugin that crashed three times in five minutes is Failed: its card says why and has
 **Start again**.
 

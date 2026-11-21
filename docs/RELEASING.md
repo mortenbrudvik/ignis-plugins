@@ -30,21 +30,20 @@ one that fails. The packages go out before the page that links them.
 2. **Check the user-facing paths and names against the Store build of Ignis**, in the guide and in the text that
    goes into the packages. A Store (MSIX) app may keep its data somewhere else than a normal install; if so, fix the
    text. Text packed into 1.0.0 can't change once the packages are on nuget.org (only a new version can), so do this
-   before the tag. Do it on a Windows user account that has only ever had the Store build of Ignis, never the
-   installer build: a packaged app writes AppData folders that don't exist yet into its own package folder, and only
-   folders that already exist go to the real location, so on an account where the installer build made
-   `%LOCALAPPDATA%\Ignis` the check shows the wrong answer. Install a plugin, open its log, give it a setting and a
-   secret, then look where Ignis's folders are. If they are under
-   `%LOCALAPPDATA%\Packages\<package family>\LocalCache\...` instead of `%LOCALAPPDATA%\Ignis`, reword the paths in
-   the guide and in the template's README (for example, point at the log button in Ignis's Settings instead of a
-   path) before packing 1.0.0. What to check:
-   - The guide (`docs/developer-guide.md`; search it for `%LOCALAPPDATA%`): the paths
-     `%LOCALAPPDATA%\Ignis\Plugins\<id>`, `%LOCALAPPDATA%\Ignis\PluginData\<id>`,
-     `%LOCALAPPDATA%\Ignis\Logs\Plugins\<id>.log`, `%LOCALAPPDATA%\Ignis\Logs\Ignis.log` and
-     `%LOCALAPPDATA%\Ignis\Secrets\<id>.secrets`, the hotkey (Win+Alt+Space) and the tray menu's "Settings..." entry.
+   before the tag. Measured on 2026-11-21: a packaged (Store) app writes AppData folders that don't exist yet into its
+   own package folder, so a Store-only user's Ignis data folder is
+   `%LOCALAPPDATA%\Packages\MortenBrudvik.Ignis_x7deb10xce5bj\LocalCache\Local\Ignis` (settings and launch history:
+   `...\LocalCache\Roaming\Ignis`), and only where the installer build made `%LOCALAPPDATA%\Ignis` first does the
+   Store build use that. The guide names this "Ignis's data folder" with both locations, and the template's README
+   names both. Check that it is still so (to measure it again, use a Windows account that has only ever had the
+   Store build: on an account where the installer build made `%LOCALAPPDATA%\Ignis` the answer is wrong). What to
+   check:
+   - The guide (`docs/developer-guide.md`; search it for `data folder` and `%LOCALAPPDATA%`): the definition of
+     Ignis's data folder and the paths under it (`Plugins\<id>`, `PluginData\<id>`, `Logs\Plugins\<id>.log`,
+     `Logs\Ignis.log`, `Secrets\<id>.secrets`), the hotkey (Win+Alt+Space) and the tray menu's "Settings..." entry.
    - The template's README (`src/Ignis.Plugins.Templates/content/ignis-plugin/README.md`, which every new plugin
-     gets): the tray menu's "Settings..." entry, "Plugins" and "Install plugin" in Settings, and the log path
-     `%LOCALAPPDATA%\Ignis\Logs\Plugins\<id>.log`.
+     gets): the tray menu's "Settings..." entry, "Plugins" and "Install plugin" in Settings, **View log** on the
+     plugin's card, and the log's two locations.
    - The nuget.org READMEs (`src/PluginPackaging/README.Sdk.md`, `README.Protocol.md` and `README.Templates.md`):
      "Settings, Plugins, Install plugin".
 3. **Move each library's `PublicAPI.Unshipped.txt` into its `PublicAPI.Shipped.txt`**

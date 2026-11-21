@@ -34,8 +34,12 @@ Open Ignis's Settings (right-click the Ignis icon in the notification area and c
 **Plugins**, choose **Install plugin**, pick the ZIP and answer Yes. Then open Ignis and type
 `PLUGIN_KEYWORD hello`.
 
-To update the plugin, raise `version` in `plugin.json`, publish again and install the new ZIP. The plugin's log is
-`%LOCALAPPDATA%\Ignis\Logs\Plugins\PLUGIN_ID.log`.
+To update the plugin, raise `version` in `plugin.json`, publish again and install the new ZIP.
+
+The plugin's log is `Logs\Plugins\PLUGIN_ID.log` in Ignis's data folder; the plugin's card in Settings opens it
+with **View log**. The data folder is `%LOCALAPPDATA%\Ignis` with the installer build of Ignis, and
+`%LOCALAPPDATA%\Packages\MortenBrudvik.Ignis_x7deb10xce5bj\LocalCache\Local\Ignis` with the Microsoft Store build
+(unless the installer build made `%LOCALAPPDATA%\Ignis` on that Windows account first).
 
 ## More
 
