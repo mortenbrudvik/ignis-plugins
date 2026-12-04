@@ -114,6 +114,7 @@ pwsh build/pack-plugin-sdk.ps1 -OutputDir artifacts/packages      # packs the th
 pwsh build/test-plugin-template.ps1                               # makes plugins from the template and publishes them
 pwsh build/test-plugin-packaging.ps1                              # dotnet publish refuses a broken plugin.json
 pwsh build/check-sdk-release.ps1 -Tag sdk-v1.0.0 -LatestIgnisTag v<latest Ignis release>   # the tag, minIgnisVersion and the API baseline
+pwsh build/push-plugin-sdk.ps1 -PackageDir artifacts/packages -Source artifacts/feed   # the push, into a local folder
 ```
 
 The two plugin scripts run real Native AOT publishes (a minute or so each) and need the C++ build tools.

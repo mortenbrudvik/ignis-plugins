@@ -48,6 +48,10 @@ jobs:
     - name: Check plugin packaging
       run: pwsh build/test-plugin-packaging.ps1
 
+    # The push job's command, against a folder here, so that every run (a dry run too) tries it.
+    - name: Try the push
+      run: pwsh build/push-plugin-sdk.ps1 -PackageDir artifacts/packages -Source artifacts/feed
+
     - name: Upload packages
       uses: actions/upload-artifact@v4
       with:
@@ -72,6 +76,10 @@ jobs:
       id-token: write
 
     steps:
+    # For build/push-plugin-sdk.ps1; the packages themselves come from the release job.
+    - name: Checkout code
+      uses: actions/checkout@v4
+
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
@@ -94,4 +102,4 @@ jobs:
       shell: pwsh
       env:
         NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-      run: dotnet nuget push artifacts/packages/*.nupkg --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json --skip-duplicate
+      run: pwsh build/push-plugin-sdk.ps1 -PackageDir artifacts/packages -Source https://api.nuget.org/v3/index.json -ApiKey $env:NUGET_API_KEY
