@@ -1,0 +1,56 @@
+# Releases the plugin when a tag like v1.0.0 is pushed: builds the ZIP, attests where it came from and puts it on a
+# GitHub release. The tag must be "v" plus the version in plugin.json.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        if: ${{ hashFiles('global.json') != '' }}
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-dotnet@v6
+        if: ${{ hashFiles('global.json') == '' }}
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check the tag against plugin.json
+        shell: pwsh
+        run: pwsh build/check-tag.ps1 -Tag $env:GITHUB_REF_NAME
+
+      - name: Publish
+        run: dotnet publish -c Release
+
+      - name: Find the ZIP
+        id: zip
+        shell: pwsh
+        run: |
+          $zips = @(Get-ChildItem -Path bin/Release -Filter *.zip -File)
+          if ($zips.Count -ne 1) { throw "Expected one ZIP in bin/Release, found $($zips.Count)." }
+          "path=$($zips[0].FullName)" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ steps.zip.outputs.path }}
+
+      - name: Create the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP: ${{ steps.zip.outputs.path }}
+        run: |
+          $manifest = Get-Content -LiteralPath plugin.json -Raw | ConvertFrom-Json
+          gh release create $env:GITHUB_REF_NAME $env:ZIP --title "$($manifest.name) $($manifest.version)" --generate-notes

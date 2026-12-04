@@ -155,13 +155,20 @@ $Cases = [ordered]@{
         $dir = New-TemplateProject "Shout"
         $problems = @()
 
-        $expectedFiles = @(".gitignore", "plugin.json", "Program.cs", "README.md", "Shout.csproj", "ShoutQueryHandler.cs")
+        $expectedFiles = @(".gitignore", ".github", "build", "plugin.json", "Program.cs", "README.md", "Shout.csproj", "ShoutQueryHandler.cs")
         foreach ($file in $expectedFiles) {
             if (-not (Test-Path -LiteralPath (Join-Path $dir $file))) { $problems += "no $file" }
         }
         $extra = @(Get-ChildItem -LiteralPath $dir -Force -Name | Where-Object { $_ -notin $expectedFiles -and $_ -ne "nuget.config" })
         if ($extra.Count -gt 0) { $problems += "unexpected files: $($extra -join ', ')" }
+        if (-not (Test-Path -LiteralPath (Join-Path $dir ".github\workflows\release.yml"))) { $problems += "no .github\workflows\release.yml" }
         if ($problems.Count -gt 0) { return $problems }
+
+        # The release workflow refuses a tag that isn't "v" plus plugin.json's version (1.0.0).
+        foreach ($check in @{ "v1.0.0" = 0; "v1.0.1" = 1; "1.0.0" = 1 }.GetEnumerator()) {
+            & pwsh -NoProfile -File (Join-Path $dir "build\check-tag.ps1") -Tag $check.Key | Out-Null
+            if ($LASTEXITCODE -ne $check.Value) { $problems += "check-tag.ps1 -Tag $($check.Key) exited with $LASTEXITCODE, expected $($check.Value)" }
+        }
 
         $manifest = Read-Manifest $dir
         $expected = [ordered]@{
