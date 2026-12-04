@@ -13,6 +13,9 @@ one that fails. The packages go out before the page that links them.
 
 ## The first release, 1.0.0
 
+1.0.0 was released on 2026-12-04, from the tag `sdk-v1.0.0`. The steps are kept as they were taken; later releases
+refer to them by number.
+
 1. **Check that the Ignis release the template asks for is out.** `IgnisPluginMinIgnisVersion` in
    `src/PluginPackaging/PluginPackages.props` is the Ignis version the template writes as `minIgnisVersion` into every
    new plugin (`2.1.0`). That release must be live on the Microsoft Store
@@ -80,9 +83,26 @@ one that fails. The packages go out before the page that links them.
    When the `release` job has passed, approve the `push` job (it waits for the `nuget` environment's reviewer),
    watch it push the three packages, and check them on nuget.org: each package page shows its README, and its Source
    repository link opens the release commit in this repository.
+
+   If the `push` job fails, look first at whether anything reached nuget.org
+   (`https://api.nuget.org/v3-flatcontainer/<id in lower case>/index.json` lists a package's versions; a 404 means it
+   has none):
+   - **Nothing was pushed, and the fix is in this repository** (the workflow or a script): a re-run of the run uses
+     the files at the tagged commit, so it would fail again. Fix it on `main` (step 4, with a dry run), then move the
+     tag to the fixed commit: `git push origin :refs/tags/sdk-v<version>`, `git tag -f sdk-v<version> <fixed commit>`,
+     `git push origin sdk-v<version>`. The packages then name the fixed commit. This happened with 1.0.0: the push
+     command's wildcard matched no files on Windows (fixed by `build/push-plugin-sdk.ps1`).
+   - **Nothing was pushed, and the cause was outside** (nuget.org, the sign-in, a network error): re-run the failed
+     job and approve it again.
+   - **Some packages were pushed**: re-run the failed job; `build/push-plugin-sdk.ps1` skips a version that is already
+     on nuget.org.
+   - Never move a tag once any package of that version is on nuget.org: the version can't be deleted, so fix it in a
+     new version.
 7. **Publish the guide page.** The page https://brudvik.com/ignis/plugins is made from `docs/developer-guide.md` and
    lives in the homepage repository (`public/ignis/plugins/index.html`, with the entry in `public/sitemap.xml`):
-   - Check that the page's lede paragraph (the first paragraph, under the title) links the Store listing.
+   - Check that the page's lede paragraph (the first paragraph, under the title) links the Store listing and this
+     repository (https://github.com/mortenbrudvik/ignis-plugins). The guide tool leaves the lede alone, so a change
+     there is made by hand in the page.
    - In a checkout of the homepage repository, on a branch, re-run the guide tool from the root of this repository,
      with `<homepage>` the root of that checkout:
 
@@ -90,7 +110,8 @@ one that fails. The packages go out before the page that links them.
      dotnet run --project tools/PluginGuidePage -- --guide docs/developer-guide.md --page <homepage>/public/ignis/plugins/index.html --sitemap <homepage>/public/sitemap.xml
      ```
 
-   - In the homepage repository, commit what changed, run its tests (`npm test`) and look at the page
+   - In the homepage repository, commit what changed, then run its tests (`npm test`; one of them checks the
+     sitemap's date against the page's last commit, so it fails until the change is committed) and look at the page
      (`npm run serve`).
    - Merge the branch into the homepage's `main` and push it (pushing `main` publishes the page).
 
