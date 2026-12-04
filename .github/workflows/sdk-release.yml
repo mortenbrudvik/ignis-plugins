@@ -60,7 +60,7 @@ jobs:
         retention-days: 30
         if-no-files-found: error
 
-  # A manual run (workflow_dispatch) is a dry run: the job above, but nothing is pushed. Only a tag push (sdk-v*)
+  # A manual run (workflow_dispatch) is a dry run: the job above and push-rehearsal below, but nothing is pushed. Only a tag push (sdk-v*)
   # reaches nuget.org, because a pushed version can never be deleted. The push runs in the `nuget` environment, whose
   # required reviewer approves it, and signs in with nuget.org's Trusted Publishing: GitHub's OIDC token is traded for an
   # API key that lasts an hour, so no key is stored here. The nuget.org policy names this repository, sdk-release.yml and
@@ -103,3 +103,32 @@ jobs:
       env:
         NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
       run: pwsh build/push-plugin-sdk.ps1 -PackageDir artifacts/packages -Source https://api.nuget.org/v3/index.json -ApiKey $env:NUGET_API_KEY
+
+  # The dry run's stand-in for the push job: the same steps up to the sign-in (checkout, .NET, the packages artifact
+  # downloaded as the push job downloads it), then the push into a local folder. So a change to those steps, such as a
+  # new download-artifact version, is tried before a tag depends on it. Keep the steps above the sign-in in both jobs
+  # alike. No environment, no OIDC token: nothing here can reach nuget.org.
+  push-rehearsal:
+    needs: release
+    if: github.event_name != 'push'
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: '10.0.x'
+
+    - name: Download packages
+      uses: actions/download-artifact@v8
+      with:
+        name: packages
+        path: artifacts/packages
+
+    - name: Push to a local folder
+      run: pwsh build/push-plugin-sdk.ps1 -PackageDir artifacts/packages -Source artifacts/feed

@@ -66,7 +66,8 @@ one that fails. The packages go out before the page that links them.
 
    Then run the workflow `SDK release` (`.github/workflows/sdk-release.yml`) by hand on `main`, once. Started by hand
    it is a dry run: it builds, tests, packs, checks the template and the plugin packaging, and pushes nothing (the
-   push job is skipped). Download the `packages` artifact and look at the three packages. Open the two library
+   push job is skipped; `push-rehearsal` runs its steps instead, downloading the packages and pushing them into a local
+   folder). Download the `packages` artifact and look at the three packages. Open the two library
    packages (`Ignis.Plugins.Protocol`, `Ignis.Plugins.Sdk`) in NuGet Package Explorer and check that their Health
    shows Source Link and Deterministic as valid; that needs the commit on GitHub, which it is since step 4.
 6. **Tag and push.** The tag must be `sdk-v` followed by `IgnisPluginSdkVersion`, on the commit from step 4:
