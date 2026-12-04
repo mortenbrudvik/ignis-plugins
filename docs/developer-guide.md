@@ -920,7 +920,7 @@ project file, and give the project the template's properties:
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Ignis.Plugins.Sdk" Version="1.0.0" />
+    <PackageReference Include="Ignis.Plugins.Sdk" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -938,6 +938,41 @@ icon. A plugin that needs other files beside it (data files, a second program) c
 `plugin.json` and the plugin's program at the ZIP's root, or inside one top-level folder. Ignis unpacks
 all of it, up to 100 MB and 2,000 files, and refuses a package that packs a file at a ratio only a zip
 bomb has.
+
+## Releasing and listing your plugin
+
+**Publishing your plugin.** A plugin made from the template can release itself from GitHub. Push the plugin's
+repository to GitHub, then for each release:
+
+1. Raise `version` in `plugin.json` and commit.
+2. Tag the commit `v<version>` (`git tag v1.1.0`) and push the tag (`git push origin v1.1.0`).
+
+The tag starts the workflow in `.github/workflows/release.yml`, which the template put in your repository. It
+runs on a Windows runner and does these steps, in order: it checks that the tag is `v` plus the version in
+`plugin.json` (`build/check-tag.ps1`; a tag that doesn't match stops the run), runs `dotnet publish -c Release`,
+attests the ZIP in `bin\Release`, and creates a GitHub release for the tag with the ZIP attached and notes made
+from the commits.
+
+The attestation is GitHub's build provenance. It is a signed statement that this exact ZIP was built from this
+commit by this repository's workflow. Anyone can check a downloaded ZIP against it:
+
+```powershell
+gh attestation verify shout-1.1.0.zip --repo yourname/shout
+```
+
+It does not say the plugin is safe or does what it claims; it says where the file came from. A repository made
+before the template had the workflow can add it by copying `.github/workflows/release.yml` and
+`build/check-tag.ps1` from a new plugin made with the current template.
+
+**Getting your plugin listed.** The Ignis plugin list is kept in the public repository
+`mortenbrudvik/ignis-plugin-registry`. To be listed, a plugin needs a public repository with a license, and
+releases made by this workflow (or by one of your own that attests the ZIP the same way). You then send a pull
+request to the registry that adds the version; the registry's tool writes the entry from the release. The
+registry's owner reviews each pull request and may decline any plugin. The steps are in
+[the registry's CONTRIBUTING.md](https://github.com/mortenbrudvik/ignis-plugin-registry/blob/main/CONTRIBUTING.md).
+
+**SDK 1.1.0** adds this workflow to the template and changes nothing else: the protocol and the SDK's API are
+the same as in 1.0.0.
 
 ## Installing and trying a plugin
 

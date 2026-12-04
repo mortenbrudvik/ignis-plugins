@@ -18,6 +18,9 @@ dotnet publish -c Release
 Then install `bin\Release\shout-1.0.0.zip` in Ignis (Settings, Plugins, Install plugin) and type `shout hello`.
 Publishing needs the .NET 10 SDK and the C++ build tools ("Desktop development with C++"), which Native AOT uses.
 
+The project also has a GitHub workflow: push a tag `v<version>` and it builds the ZIP, attests it and makes a release.
+Publishing and getting listed are in the guide.
+
 ## Documentation
 
 The plugin guide, and where to get Ignis: https://brudvik.com/ignis/plugins

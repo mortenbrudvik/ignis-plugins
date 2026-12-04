@@ -41,6 +41,24 @@ with **View log**. The data folder is `%LOCALAPPDATA%\Ignis` with the installer 
 `%LOCALAPPDATA%\Packages\MortenBrudvik.Ignis_x7deb10xce5bj\LocalCache\Local\Ignis` with the Microsoft Store build
 (unless the installer build made `%LOCALAPPDATA%\Ignis` on that Windows account first).
 
+## Publishing your plugin
+
+Push this repository to GitHub. To make a release:
+
+1. Raise `version` in `plugin.json` and commit.
+2. Tag the commit `v<version>` (for example `git tag v1.1.0`) and push the tag (`git push origin v1.1.0`).
+
+The workflow in `.github/workflows/release.yml` then checks that the tag matches `version` (`build/check-tag.ps1`),
+builds the ZIP with `dotnet publish -c Release`, attests it and creates a GitHub release with the ZIP attached.
+The attestation proves that this ZIP was built from this commit by this repository's workflow. Check a downloaded
+ZIP with `gh attestation verify <zip> --repo <owner>/<repository>`.
+
+## Getting your plugin listed
+
+The Ignis plugin list takes plugins with a public repository, a license and releases made by this workflow. How to
+send yours, and what the review looks at:
+https://github.com/mortenbrudvik/ignis-plugin-registry/blob/main/CONTRIBUTING.md
+
 ## More
 
 The plugin guide covers results and actions, item sources, settings, secrets, host services and everything in

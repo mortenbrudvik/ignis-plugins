@@ -12,7 +12,7 @@
     repository root; change both together.
   -->
   <PropertyGroup>
-    <IgnisPluginSdkVersion>1.0.0</IgnisPluginSdkVersion>
+    <IgnisPluginSdkVersion>1.1.0</IgnisPluginSdkVersion>
     <IgnisPluginMinIgnisVersion>2.1.0</IgnisPluginMinIgnisVersion>
   </PropertyGroup>
 
