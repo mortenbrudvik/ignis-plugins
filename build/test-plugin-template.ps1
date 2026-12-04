@@ -164,6 +164,19 @@ $Cases = [ordered]@{
         if (-not (Test-Path -LiteralPath (Join-Path $dir ".github\workflows\release.yml"))) { $problems += "no .github\workflows\release.yml" }
         if ($problems.Count -gt 0) { return $problems }
 
+        # The release workflow's write permissions belong to its one job, not to the whole workflow, and its checkout
+        # keeps no token: the release is created with GH_TOKEN, never with git's stored credentials.
+        $workflow = (Get-Content -LiteralPath (Join-Path $dir ".github\workflows\release.yml") -Raw) -replace "`r`n", "`n"
+        if ($workflow -match '(?m)^permissions:') { $problems += "release.yml sets permissions for the whole workflow" }
+        if ($workflow -notmatch "(?m)^    permissions:\n      contents: write\n      id-token: write\n      attestations: write\n    steps:") {
+            $problems += "release.yml's job does not ask for exactly contents, id-token and attestations: write"
+        }
+        if ($workflow -notmatch "(?m)^      - uses: actions/checkout@v7\n        with:\n          persist-credentials: false\n") {
+            $problems += "release.yml's checkout keeps its credentials"
+        }
+        if ($workflow -notmatch 'GH_TOKEN: \$\{\{ github\.token \}\}') { $problems += "release.yml's release step has no GH_TOKEN" }
+        if ($problems.Count -gt 0) { return $problems }
+
         # The release workflow refuses a tag that isn't "v" plus plugin.json's version (1.0.0).
         foreach ($check in @{ "v1.0.0" = 0; "v1.0.1" = 1; "1.0.0" = 1 }.GetEnumerator()) {
             & pwsh -NoProfile -File (Join-Path $dir "build\check-tag.ps1") -Tag $check.Key | Out-Null
