@@ -43,10 +43,11 @@ with **View log**. The data folder is `%LOCALAPPDATA%\Ignis` with the installer 
 
 ## Publishing your plugin
 
-Push this repository to GitHub. To make a release:
+This folder (the one with `plugin.json`) must be the root of the repository: GitHub runs only the workflows in
+`.github/workflows` at the root. Push the repository to GitHub. To make a release:
 
-1. Raise `version` in `plugin.json` and commit.
-2. Tag the commit `v<version>` (for example `git tag v1.1.0`) and push the tag (`git push origin v1.1.0`).
+1. Set `version` in `plugin.json` to the version you release (three numbers, such as `0.1.0`) and commit.
+2. Tag the commit `v<version>` (for example `git tag v0.1.0`) and push the tag (`git push origin v0.1.0`).
 
 The workflow in `.github/workflows/release.yml` then checks that the tag matches `version` (`build/check-tag.ps1`),
 builds the ZIP with `dotnet publish -c Release`, attests it and creates a GitHub release with the ZIP attached.
@@ -55,9 +56,14 @@ ZIP with `gh attestation verify <zip> --repo <owner>/<repository>`.
 
 ## Getting your plugin listed
 
-The Ignis plugin list takes plugins with a public repository, a license and releases made by this workflow. How to
-send yours, and what the review looks at:
-https://github.com/mortenbrudvik/ignis-plugin-registry/blob/main/CONTRIBUTING.md
+The Ignis plugin list takes plugins with a public repository, a license and releases made by this workflow, which
+runs on GitHub's own runners as the list requires. What else it requires, how to send yours, and what the review
+looks at: https://github.com/mortenbrudvik/ignis-plugin-registry/blob/main/CONTRIBUTING.md
+
+Before the first release, make sure the plugin's id (`PLUGIN_ID`, the `id` in `plugin.json`) is one that is
+yours, such as `yourname.weather`: the list keeps an id for good, and a plain name is easily taken. Change `id` in
+`plugin.json` before you tag; a new project takes it as an option, `dotnet new ignis-plugin -n Weather --id
+yourname.weather`.
 
 ## More
 

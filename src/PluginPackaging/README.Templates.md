@@ -19,7 +19,9 @@ Then install `bin\Release\shout-1.0.0.zip` in Ignis (Settings, Plugins, Install 
 Publishing needs the .NET 10 SDK and the C++ build tools ("Desktop development with C++"), which Native AOT uses.
 
 The project also has a GitHub workflow: push a tag `v<version>` and it builds the ZIP, attests it and makes a release.
-Publishing and getting listed are in the guide.
+The project's folder must be the root of its GitHub repository, where GitHub looks for workflows. If you mean to get
+the plugin listed, give it an id that is yours from the start (`--id yourname.shout`). Publishing and getting listed
+are in the guide.
 
 ## Documentation
 

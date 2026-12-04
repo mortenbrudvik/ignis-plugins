@@ -121,7 +121,7 @@ refer to them by number.
    which lines); a release moves it to Shipped (as in step 3). Choose the version by SemVer: the packages are public
    API, so a breaking change is a major version.
 2. Bump `IgnisPluginSdkVersion` in `src/PluginPackaging/PluginPackages.props`, and change the version in the guide's
-   hand-made project (`<PackageReference Include="Ignis.Plugins.Sdk" Version="1.0.0" />` in
+   hand-made project (`<PackageReference Include="Ignis.Plugins.Sdk" Version="..." />` in
    `docs/developer-guide.md`) by hand to match. If `IgnisPluginMinIgnisVersion` changes, change the guide's
    hard-coded `2.1.0`s by hand too, as in step 1.
 3. Put the work on `main` (step 4), check that

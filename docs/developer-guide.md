@@ -45,7 +45,11 @@ Shout\
 ├── ShoutQueryHandler.cs    Answers the searches
 ├── plugin.json             What Ignis needs to know about the plugin
 ├── README.md
-└── .gitignore
+├── .gitignore
+├── .github\workflows\
+│   └── release.yml         Releases the plugin when you push a tag
+└── build\
+    └── check-tag.ps1       Used by release.yml: the tag must be "v" plus plugin.json's version
 ```
 
 The template takes two options besides the name (`-n`; without it, the current folder's name):
@@ -941,11 +945,13 @@ bomb has.
 
 ## Releasing and listing your plugin
 
-**Publishing your plugin.** A plugin made from the template can release itself from GitHub. Push the plugin's
+**Publishing your plugin.** A plugin made from the template can release itself from GitHub. Make the plugin's
+project folder (the one with `plugin.json`) the root of its repository: GitHub runs only the workflows in
+`.github/workflows` at the root, so a plugin in a subfolder of a bigger repository never releases. Push the
 repository to GitHub, then for each release:
 
-1. Raise `version` in `plugin.json` and commit.
-2. Tag the commit `v<version>` (`git tag v1.1.0`) and push the tag (`git push origin v1.1.0`).
+1. Set `version` in `plugin.json` to the version you release (three numbers, such as `0.1.0`) and commit.
+2. Tag the commit `v<version>` (`git tag v0.1.0`) and push the tag (`git push origin v0.1.0`).
 
 The tag starts the workflow in `.github/workflows/release.yml`, which the template put in your repository. It
 runs on a Windows runner and does these steps, in order: it checks that the tag is `v` plus the version in
@@ -957,7 +963,7 @@ The attestation is GitHub's build provenance. It is a signed statement that this
 commit by this repository's workflow. Anyone can check a downloaded ZIP against it:
 
 ```powershell
-gh attestation verify shout-1.1.0.zip --repo yourname/shout
+gh attestation verify yourname.shout-0.1.0.zip --repo yourname/shout
 ```
 
 It does not say the plugin is safe or does what it claims; it says where the file came from. A repository made
@@ -966,10 +972,15 @@ before the template had the workflow can add it by copying `.github/workflows/re
 
 **Getting your plugin listed.** The Ignis plugin list is kept in the public repository
 `mortenbrudvik/ignis-plugin-registry`. To be listed, a plugin needs a public repository with a license, and
-releases made by this workflow (or by one of your own that attests the ZIP the same way). You then send a pull
-request to the registry that adds the version; the registry's tool writes the entry from the release. The
-registry's owner reviews each pull request and may decline any plugin. The steps are in
+releases made by this workflow (or by one of your own that attests the ZIP the same way, on a GitHub-hosted
+runner: an attestation made on a self-hosted runner is refused). You then send a pull request to the registry
+that adds the version; the registry's tool writes the entry from the release. The registry's owner reviews each
+pull request and may decline any plugin. The requirements and the steps are in
 [the registry's CONTRIBUTING.md](https://github.com/mortenbrudvik/ignis-plugin-registry/blob/main/CONTRIBUTING.md).
+
+Give the plugin an id that is yours before its first release, because the list keeps it for good: an id made
+from the project name alone (`shout`) is easily taken. Make the project with
+`dotnet new ignis-plugin -n Shout --id yourname.shout`, or change `id` in `plugin.json` before you tag.
 
 **SDK 1.1.0** adds this workflow to the template and changes nothing else: the protocol and the SDK's API are
 the same as in 1.0.0.
