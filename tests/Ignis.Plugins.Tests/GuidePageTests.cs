@@ -86,6 +86,7 @@ public class GuidePageTests
     [InlineData("http://www.GitHub.com/MortenBrudvik/Ignis")]
     [InlineData("https://github.com/mortenbrudvik/")]
     [InlineData("https://github.com/mortenbrudvik/ignis-pluginsx")]
+    [InlineData("https://github.com/mortenbrudvik/ignis-plugin-registryx")]
     [InlineData("https://github.com/mortenbrudvik/ignis")]
     public void Render_RefusesALinkIntoTheOwnersOtherRepositories(string url)
     {
@@ -98,7 +99,9 @@ public class GuidePageTests
     [InlineData("https://github.com/mortenbrudvik/ignis-plugins")]
     [InlineData("https://github.com/mortenbrudvik/ignis-plugins/")]
     [InlineData("https://github.com/MortenBrudvik/Ignis-Plugins/blob/main/docs/developer-guide.md")]
-    public void Render_AllowsALinkIntoThePublicSdkRepository(string url)
+    [InlineData("https://github.com/mortenbrudvik/ignis-plugin-registry")]
+    [InlineData("https://github.com/mortenbrudvik/ignis-plugin-registry/blob/main/CONTRIBUTING.md")]
+    public void Render_AllowsALinkIntoThePublicRepositories(string url)
     {
         Should.NotThrow(() => GuidePage.Render($"# T\n\n## A\n\nSee [the SDK]({url}).\n"));
     }

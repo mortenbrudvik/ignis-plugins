@@ -149,12 +149,13 @@ public static class GuidePage
     private static readonly Regex AllowedScheme = new(@"^(https?://|mailto:)\S", RegexOptions.IgnoreCase);
 
     /// <summary>
-    /// The owner's GitHub account, except the public SDK repository <c>ignis-plugins</c>: the other repositories there
-    /// may be private, and a link to one is broken for every reader. The lookahead spares <c>ignis-plugins</c> only when
-    /// the next character is <c>/</c>, <c>?</c>, <c>#</c> or the end, so <c>ignis-pluginsx</c> is still refused.
+    /// The owner's GitHub account, except the public repositories <c>ignis-plugins</c> (the SDK) and
+    /// <c>ignis-plugin-registry</c> (the plugin list): the other repositories there may be private, and a link to one is
+    /// broken for every reader. The lookahead spares a public repository only when the next character is <c>/</c>,
+    /// <c>?</c>, <c>#</c> or the end, so <c>ignis-pluginsx</c> is still refused.
     /// </summary>
     private static readonly Regex OwnersOtherRepositories = new(
-        @"^https?://(www\.)?github\.com/mortenbrudvik(?!/ignis-plugins([/?#]|$))(/|$)", RegexOptions.IgnoreCase);
+        @"^https?://(www\.)?github\.com/mortenbrudvik(?!/(ignis-plugins|ignis-plugin-registry)([/?#]|$))(/|$)", RegexOptions.IgnoreCase);
 
     private static string PlainText(HeadingBlock heading)
     {
